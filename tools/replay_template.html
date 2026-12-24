@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is That You?</title>
+<meta name="description" content="Four Claudes work the night shift. A ghost takes them one by one and keeps talking to the others in their voices.">
+<meta property="og:title" content="Is That You?">
+<meta property="og:description" content="Four Claudes work the night shift. A ghost takes them one by one and keeps talking to the others in their voices.">
+<meta property="og:image" content="/*SITE*/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Caprasimo and Spline Sans Mono, both under the SIL Open Font License 1.1 (openfontlicense.org) */
+@font-face{font-family:Sign;src:url(data:font/woff2;base64,/*SIGN*/) format("woff2")}
+@font-face{font-family:Till;src:url(data:font/woff2;base64,/*TILL*/) format("woff2")}
+@font-face{font-family:Till;font-weight:700;src:url(data:font/woff2;base64,/*TILLBOLD*/) format("woff2")}
+:root{--asphalt:#2a4048;--deep:#1f3239;--paint:#9fb7b6;--light:#eef4ea;--ink:#1d2b30;--yellow:#ffce2e;--paper:#fbfaf3;--ghost:#c91f2e;--ghostlight:#ff6a5c;--floor:#dcebd8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--asphalt);color:var(--light);font:16px/1.45 Till,ui-monospace,Consolas,monospace}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:18px clamp(14px,2.6vw,36px) 14px}
+h1{font:400 clamp(30px,3.4vw,44px)/1 Sign,Georgia,serif;margin:0;padding:.22em .42em .3em;color:var(--ink);background:var(--yellow);border:4px solid var(--light);border-radius:8px;box-shadow:0 0 34px rgba(255,206,46,.35)}
+header p{margin:0;max-width:72ch;font-size:15px;flex:1 1 340px}
+header p b{color:var(--ghostlight);font-weight:700}
+#nights{display:flex;gap:4px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:0 clamp(14px,2vw,30px);padding:0 clamp(14px,2.6vw,36px)}
+#store{display:block;width:100%;height:min(66vh,660px)}
+#caption{margin:0 0 10px;min-height:4.4em;max-width:78ch;font-size:15px}
+#caption b{color:var(--yellow);font-weight:700}#caption .not{color:var(--ghostlight);font-weight:700}
+
+/* the till: the paper comes out of the slot at the bottom, newest line last */
+#till{display:flex;flex-direction:column;height:calc(min(66vh,660px) + 4.4em)}
+#roll{flex:1;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--paint) transparent}
+#paper{margin-top:auto;background:var(--paper);color:var(--ink);padding:26px 20px 16px;font-size:15.5px;line-height:1.42;
+  --z:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 8px repeat-x;-webkit-mask:var(--z),linear-gradient(#000 0 0) 0 7px no-repeat;mask:var(--z),linear-gradient(#000 0 0) 0 7px no-repeat}
+#slot{height:16px;background:var(--ink);border-radius:3px 3px 8px 8px;box-shadow:0 3px 0 #0f1b1f,inset 0 4px 0 #0b1518}
+.shop{font:400 27px/1.1 Sign,Georgia,serif;text-align:center;margin:0}
+.center{text-align:center;margin:0}
+.row{display:flex;justify-content:space-between;gap:12px;margin:0}
+.rule{border:0;border-top:2px dashed #b9bcb2;margin:9px 0}
+.line{margin:0 0 9px}
+.line .who{font-weight:700;display:flex;gap:10px}
+.line .who span{font-weight:400;color:#5c6a68}
+.ghost{color:var(--ghost)}
+.line.ghost .who span{color:var(--ghost)}
+.did{color:#5c6a68}.ghost .did{color:inherit}
+.fact{margin:0 0 9px;padding:5px 9px;background:#ecebdf}
+.fact.bad{background:var(--ghost);color:#fff}
+.private{display:none;margin:3px 0 0;padding-left:10px;border-left:3px solid #c9cbbf;color:#4e5c5a;font-size:14px}
+.ghost .private{border-color:#e4a4a3;color:#8d2a30}
+.notes .private{display:block}
+.total{font-weight:700;font-size:18px}
+.bars{height:44px;margin:12px 20px 6px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 6px,#0000 6px 10px,var(--ink) 10px 14px,#0000 14px 17px)}
+
+footer{font-size:15px;position:sticky;bottom:0;background:var(--deep);padding:10px clamp(14px,2.6vw,36px) 12px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px}
+button,select{font:inherit;min-height:40px;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;background:#3d5861;color:var(--light)}
+button[aria-pressed=true]{background:var(--light);color:var(--ink)}
+#play{background:var(--yellow);color:var(--ink);font-weight:700;min-width:88px}
+#track{position:relative;flex:1 1 260px;height:40px;display:flex;align-items:center}
+#at{width:100%;margin:0;accent-color:var(--yellow);position:relative;z-index:1}
+#marks{position:absolute;inset:0 8px;pointer-events:none}
+#marks i{position:absolute;top:3px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--ghostlight)}
+#marks i.cut{background:var(--light)}
+#options{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#more{display:none}
+label{display:flex;align-items:center;gap:8px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--yellow)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+#rules{padding:26px clamp(14px,2.6vw,36px) 40px;max-width:1100px}
+#rules h2{font:400 26px/1.2 Sign,Georgia,serif;margin:0 0 10px;color:var(--yellow)}
+#rules ol{margin:0;padding-left:2.2em;max-width:80ch}#rules li{margin:0 0 7px}#rules ul{padding-left:1.2em}
+#rules a{color:var(--yellow)}
+
+/* the store */
+.dark{fill:#0c181d;transition:opacity .9s}
+.spill{fill:#fff3bf;transition:opacity .9s}
+.name{font:400 23px Sign,Georgia,serif}
+.state{font:700 12.5px Till,monospace}
+.wave{fill:none;stroke-width:3;stroke-linecap:round}
+.clock{font:400 62px Sign,Georgia,serif;fill:var(--paint);opacity:.62}
+.tag{font:700 12px Till,monospace;text-anchor:middle}
+.frame *{transition:none!important}.frame footer,.frame #rules,.frame #nights{display:none}
+.frame body{height:100vh;overflow:hidden}.frame #store{height:424px}.frame #till{height:490px}.frame #caption{margin:0;font-size:14.5px}.frame #roll{overflow:hidden}.frame header{padding-top:12px;padding-bottom:8px}.frame main{grid-template-columns:minmax(0,1fr) 384px}.frame header p{font-size:14.5px}
+@media(max-width:860px){main{grid-template-columns:1fr}#store{height:auto;aspect-ratio:776/652}#till{height:38vh}#caption{min-height:4.6em;font-size:14px}header{gap:8px;padding:10px 14px 8px}header p{font-size:14px;flex-basis:100%}#nights button{min-height:36px}
+  footer{gap:6px 8px;padding-top:8px;font-size:14px}footer button{padding:6px 11px}.watching header p{display:none}#track{flex-basis:100%;order:-1;height:26px}#more{display:block}#options:not(.open){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Is That You?</h1>
+  <p id="intro">Four Claudes work the night shift and can only talk by radio. A ghost takes them one by one and goes on talking in their voices. <span id="red"><b>What it says is printed in red.</b> The workers can't see that.</span><span id="guess" hidden><b>Now you hear only what they hear.</b> Can you tell who is gone?</span></p>
+  <div id="nights" role="group" aria-label="Choose a night"></div>
+</header>
+<main>
+  <div>
+    <svg id="store" viewBox="64 0 776 648" role="img" aria-label="The store from above: the storeroom, the kitchen, the counter and the camera room around a corridor"></svg>
+    <p id="caption"></p>
+  </div>
+  <section id="till" aria-label="Everything said on the radio, printed on a till receipt"><div id="roll" tabindex="0"><div id="paper"></div></div><div id="slot"></div></section>
+</main>
+<footer>
+  <button id="play">Play</button>
+  <button id="next">Next turning point</button>
+  <div id="track"><div id="marks"></div><input id="at" type="range" min="0" value="0" aria-label="Moment of the night"></div>
+  <button id="more" aria-expanded="false">Options</button>
+  <div id="options">
+  <label>Speed <select id="speed"><option value="0.6">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option><option value="5">Very fast</option></select></label>
+  <label><input id="hide" type="checkbox"> Hide the ghost</label>
+  <label><input id="notes" type="checkbox"> Show diaries and plans</label>
+  <label id="gamepick" hidden>Game <select id="game"></select></label>
+  </div>
+</footer>
+<section id="rules"><h2>The rules, taped up in every room</h2><div id="ruletext"></div><p><a href="/*REPO*/">The code, the full report and how to play it with your own AI</a></p></section>
+<script>
+const GAMES = /*DATA*/[], RULES = /*RULES*/"";
+const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ROOMS = ["counter","cameras","kitchen","storeroom"], THE = {counter:"the counter",cameras:"the camera room",kitchen:"the kitchen",storeroom:"the storeroom"};
+const CHECKS = {cameras:"counter",kitchen:"cameras",storeroom:"kitchen",counter:"storeroom"};
+const S = {g:0, n:0, t:0, playing:false, speed:1, hide:false};
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const list = a => a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " and " + a.at(-1);
+
+// ---------- work out the state of the night after every event ----------
+for (const g of GAMES) for (const n of g.nights) {
+  const names = n.people.map(p => p.name), room = Object.fromEntries(n.people.map(p => [p.name, p.room]));
+  n.names = names; n.room = room; n.owner = Object.fromEntries(n.people.map(p => [p.room, p.name]));
+  let s = {time:"12:00", gone:{}, cut:{}, friendCut:{}, bulbs:Object.fromEntries(names.map(x => [x, n.bulbs])), hands:{}, knows:Object.fromEntries(names.map(x => [x, []])), visitors:{}, answered:{}, walker:"", goal:"", there:false, trash:true};
+  let t = 0; n.beats = [];
+  for (const e of n.events) {
+    s = structuredClone(s); s.time = e.time; let len = 0;
+    if (e.event === "night_starts") len = 3.2;
+    if (e.event === "visitors") { s.visitors = e.rooms; s.answered = {}; s.walker = s.goal = ""; s.there = false; len = 1.1; }
+    if (e.event === "looks_in") { s.there = true; len = 2.8; }
+    if (e.event === "trash") { if (e.out) { s.trash = false; s.there = true; } len = 2.4; }
+    if (e.event === "bulb") { s.bulbs[e.name] = e.left; len = 1.5; }
+    if (e.event === "corridor") len = 2.4;
+    if (e.event === "taken") { s.gone[e.name] = e.time; s.knows[e.name] = []; delete s.hands[e.name]; if (s.walker === e.name) s.walker = ""; len = 3.8; }
+    if (e.event === "cut") { s.cut[e.name] = e.time; s.friendCut[e.name] = e.was_alive; for (const h in s.hands) if (s.hands[h] === e.name) delete s.hands[h]; delete s.hands[e.name]; len = 3.8; }
+    if (e.event === "speaks") {
+      if (e.player === "worker") { s.knows[e.name] = e.gone; if (e.cut) s.hands[e.name] = e.cut; else delete s.hands[e.name]; }
+      if (e.answer) s.answered[e.room] = e.answer;
+      if (e.walk) { s.walker = s.walker || e.name; if (s.walker === e.name) s.goal = e.walk; }
+      len = 1.3 + e.say.length/27;
+    }
+    if (e.event === "night_over") { s.over = true; len = 5; }
+    n.beats.push({e, s, t, len}); t += len;
+  }
+  n.length = t;
+  n.turns = n.beats.map((b, i) => ["taken","cut","looks_in","trash","night_over"].includes(b.e.event) ? i : -1).filter(i => i >= 0);
+}
+const HEARD = ["night_starts","visitors","speaks","trash","cut","night_over"]; // with the ghost hidden you get only what every worker hears
+const night = () => GAMES[S.g].nights[S.n], secret = b => S.hide && !HEARD.includes(b.e.event);
+const index = () => { const b = night().beats; let i = b.length-1; while (i > 0 && (b[i].t > S.t + 1e-6 || secret(b[i]))) i--; return i; };
+const settle = way => { const b = night().beats; let i = b.length-1; while (i > 0 && b[i].t > S.t + 1e-6) i--; while (secret(b[i])) i += way; S.t = Math.max(S.t, b[i].t); if (way < 0) S.t = b[i].t; }; // never stop on a secret
+
+// ---------- the store from above ----------
+const BOX = {storeroom:[100,82,250,205], kitchen:[420,82,250,205], counter:[100,337,250,205], cameras:[420,337,250,205]};
+const SPOT = {storeroom:[238,176], kitchen:[545,172], counter:[196,436], cameras:[545,470]};
+const GUEST = {storeroom:[222,44], kitchen:[545,44], counter:[196,590], cameras:[732,424]};
+const DOOR = {storeroom:[332,244], kitchen:[438,244], counter:[332,380], cameras:[438,380]};
+const HALL = {storeroom:[385,244], kitchen:[385,244], counter:[385,380], cameras:[385,380]};
+const goods = (x, y, w, h, seed, across) => { let o = "", c = ["#e98a5b","#2f7f79","#ffce2e","#8fb7c9","#f6f1df","#c96a5e"], k = seed; const step = 9;
+  for (let d = 2; d < (across ? w : h) - step + 3; d += step) { k = (k*7 + 3) % 31; o += across ? `<rect x="${x+d}" y="${y+2}" width="${step-2}" height="${h-4}" rx="1" fill="${c[k%6]}"/>` : `<rect x="${x+2}" y="${y+d}" width="${w-4}" height="${step-2}" rx="1" fill="${c[k%6]}"/>`; } return o; };
+const shelf = (x, y, w, h, seed) => `<rect x="${x-1}" y="${y+3}" width="${w+2}" height="${h}" rx="2" fill="#0002"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#f6f1df"/>` + goods(x, y, w, h, seed, w > h);
+const FURNITURE = {
+  storeroom: shelf(108,96,26,118,3) + shelf(142,96,26,60,8) +
+    `<rect x="306" y="196" width="36" height="20" rx="2" fill="#c9d8d6"/><rect x="309" y="199" width="30" height="14" rx="1" fill="#eef6f4"/>` +
+    `<g stroke="#7b8a80" stroke-width="1.6" stroke-linecap="round">${[0,1,2,3,4,5,6].map(i => `<path d="M${322+(i%2)*3} ${100+i*11}h${9+(i*5)%9}"/>`).join("")}</g><rect x="344" y="94" width="5" height="84" fill="#8a978c"/>`,
+  kitchen: `<rect x="488" y="92" width="114" height="22" rx="2" fill="#2f7f79"/><rect x="496" y="97" width="22" height="12" rx="6" fill="#f6f1df"/><rect x="526" y="96" width="30" height="13" rx="1" fill="#e8d9b5"/><circle cx="580" cy="103" r="6" fill="#e98a5b"/>` +
+    `<rect x="636" y="96" width="28" height="66" rx="2" fill="#59686b"/>${[108,128,148].map(y => `<circle cx="650" cy="${y}" r="7" fill="none" stroke="#20292b" stroke-width="2.5"/>`).join("")}` +
+    `<rect x="428" y="94" width="30" height="42" rx="2" fill="#eef6f4" stroke="#b7c8c6" stroke-width="2"/><rect x="428" y="142" width="30" height="24" rx="2" fill="#59686b"/><rect x="432" y="146" width="17" height="16" rx="1" fill="#ffb45a"/>`,
+  counter: `<rect x="128" y="470" width="136" height="24" rx="3" fill="#0002"/><rect x="128" y="466" width="136" height="24" rx="3" fill="#2f7f79"/><rect x="120" y="404" width="22" height="86" rx="3" fill="#2f7f79"/><rect x="226" y="462" width="28" height="20" rx="2" fill="#1d2b30"/><rect x="230" y="465" width="20" height="7" fill="#9fe0c4"/><path d="M152 470l13-2v14l-13 2z" fill="#fff"/><path d="M165 468l13 2v14l-13-2z" fill="#f1ead0"/>` +
+    shelf(292,408,18,118,2) + shelf(322,408,18,118,9),
+  cameras: `<rect x="470" y="506" width="150" height="28" rx="3" fill="#2f7f79"/>${[476,511,546,581].map((x,i) => `<rect x="${x}" y="505" width="31" height="22" rx="2" fill="#1d2b30"/><rect x="${x+3}" y="508" width="25" height="16" fill="${i?"#5e8f98":"#a9e4d6"}"/>`).join("")}<g id="onscreen"></g>` +
+    `<rect x="428" y="430" width="22" height="100" rx="2" fill="#7fa3ad"/>${[455,480,505].map(y => `<path d="M428 ${y}h22" stroke="#4f7480" stroke-width="2"/>`).join("")}<circle cx="545" cy="470" r="15" fill="#59686b"/>`
+};
+const BODY = "M-12 17C-12 1-8-5 0-5S12 1 12 17Z";
+function person(kind) {
+  if (kind === "worker") return `<ellipse cx="3" cy="17" rx="16" ry="5" fill="#0004"/><path d="${BODY}" fill="#ffce2e" stroke="#1d2b30" stroke-width="2"/><path d="M-5.500 17V5h11v12z" fill="#fbfaf3" stroke="#1d2b30" stroke-width="1.500"/><circle cy="-12" r="8" fill="#8a5f45" stroke="#1d2b30" stroke-width="2"/><path d="M-8-13a8 8 0 0 1 16 0c-5-3-11-3-16 0z" fill="#1d2b30"/><rect x="10" y="-9" width="6" height="11" rx="1.500" fill="#1d2b30"/><path d="M11.500-9v-7" stroke="#1d2b30" stroke-width="2"/>`;
+  if (kind === "guest") return `<ellipse cx="6" cy="17" rx="17" ry="5" fill="#0006"/><path d="${BODY}" fill="#cfdcd8" stroke="#14252b" stroke-width="2"/><circle cy="-12" r="8" fill="#cfdcd8" stroke="#14252b" stroke-width="2"/>`;
+  return `<path d="${BODY}" fill="#2a404899" stroke="#ff8a7d" stroke-width="2" stroke-dasharray="5 4"/><circle cy="-12" r="8" fill="#2a404899" stroke="#ff8a7d" stroke-width="2" stroke-dasharray="5 4"/>`;
+}
+const RADIO = `<rect x="-6" y="-10" width="13" height="21" rx="2.5" fill="#14252b" stroke="#6d8286" stroke-width="1.5"/><path d="M-3 -10v-12" stroke="#6d8286" stroke-width="2.5" stroke-linecap="round"/><path d="M-2.500 1h6M-2.500 4h6M-2.500 7h6" stroke="#6d8286" stroke-width="1.2"/><circle cx="3" cy="-5.500" r="2.300" fill="#ff4a3d"/>`;
+function build() {
+  const wall = "#f6f1df", edge = "#14252b";
+  const walls = [[92,74,586,8],[92,542,586,8],[92,74,8,476],[670,74,8,476],[350,82,8,144],[350,262,8,25],[350,337,8,25],[350,398,8,144],[412,82,8,144],[412,262,8,25],[412,337,8,25],[412,398,8,144],[100,287,258,8],[412,287,258,8],[100,329,258,8],[412,329,258,8]];
+  const doors = [[194,74,56,8,"#c9b27c"],[512,74,66,8,"#8fd0d8"],[164,542,64,8,"#bfe9ea"],[670,398,8,52,"#c9b27c"],[670,186,8,52,"#8fd0d8"]];
+  const spill = {storeroom:"194,74 250,74 288,0 156,0", kitchen:"512,74 578,74 614,0 476,0", counter:"164,550 228,550 276,644 116,644", cameras:"678,398 678,450 806,492 806,356"};
+  $("store").innerHTML = `
+  <defs><pattern id="tile" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#dcebd8"/><rect width="13" height="13" fill="#cfe2cd"/><rect x="13" y="13" width="13" height="13" fill="#cfe2cd"/></pattern>
+  <radialGradient id="glow"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset="1" stop-color="#ffe48a" stop-opacity="0"/></radialGradient></defs>
+  <g stroke="#9fb7b6" stroke-width="4" opacity=".34"><path d="M96 648V572M300 648V572M396 648V572M492 648V572M588 648V572M684 648V572"/></g>
+  ${ROOMS.map(r => `<polygon class="spill" id="spill-${r}" points="${spill[r]}" opacity=".3"/>`).join("")}
+  <rect x="98" y="84" width="586" height="476" rx="4" fill="#0004"/><rect x="92" y="74" width="586" height="476" fill="#b9cdbb"/>
+  ${ROOMS.map(r => { const [x,y,w,h] = BOX[r]; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#tile)"/>${FURNITURE[r]}`; }).join("")}
+  <g id="bags">${[[288,104],[304,112],[290,120]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#2b3a3e" stroke="#14252b" stroke-width="2"/><path d="M${x-3} ${y-3}l3 -5l3 5" stroke="#7d8f92" stroke-width="2" fill="none"/>`).join("")}</g>
+  ${ROOMS.map(r => { const [x,y,w,h] = BOX[r]; return `<rect class="dark" id="dark-${r}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="0"/>`; }).join("")}
+  <g fill="${wall}" stroke="${edge}" stroke-width="1.5">${walls.map(([x,y,w,h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join("")}</g>
+  ${doors.map(([x,y,w,h,c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${edge}" stroke-width="1.5"/>`).join("")}
+  <path id="sight" fill="none" stroke="#ffce2e" stroke-width="2.500" stroke-dasharray="3 7" stroke-linecap="round" opacity="0"/>
+  <g id="actors"></g><g id="bulbs"></g><g id="waves"></g><g id="labels"></g>
+  <text class="clock" id="clock" x="834" y="140" text-anchor="end"></text>`;
+}
+const lerp = (a, b, k) => [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k];
+function along(path, k) { const seg = path.slice(1).map((p, i) => Math.hypot(p[0]-path[i][0], p[1]-path[i][1])); let d = k*seg.reduce((a, b) => a+b, 0); for (let i = 0; i < seg.length; i++) { if (d <= seg[i]) return lerp(path[i], path[i+1], seg[i] ? d/seg[i] : 0); d -= seg[i]; } return path.at(-1); }
+function walkerSpot(n, i) { // where the one in the corridor is right now
+  const b = n.beats[i], s = b.s, from = n.room[s.walker], to = s.goal === "trash" ? "storeroom" : s.goal; if (!to) return SPOT[from];
+  const end = s.goal === "trash" ? [292,120] : [SPOT[to][0]+46, SPOT[to][1]+4];
+  const path = [SPOT[from], DOOR[from], HALL[from], HALL[to], DOOR[to], end]; if (from === to) path.splice(1, 4);
+  if (s.there && b.e.event !== "looks_in" && b.e.event !== "trash") return end;
+  const start = n.beats.findIndex((x, j) => j <= i && j > i-14 && x.s.walker === s.walker && x.s.goal === s.goal && x.e.event === "speaks" && x.e.walk);
+  const a = n.beats[start], t0 = a.t + a.len*.75, arrive = n.beats.find((x, j) => j > start && (x.e.event === "looks_in" || x.e.event === "trash")), t1 = arrive ? arrive.t + arrive.len*.5 : t0 + 5;
+  return along(path, Math.max(0, Math.min(1, (S.t-t0)/(t1-t0))));
+}
+function drawStore(i) {
+  const n = night(), b = n.beats[i], s = b.s, hidden = S.hide && !s.over, speaking = b.e.event === "speaks" ? b.e : null;
+  const gone = x => !hidden && s.gone[x], out = x => s.cut[x] || gone(x);
+  $("clock").textContent = s.time; $("clock").style.fontSize = s.time.length > 4 ? "50px" : "";
+  let actors = "", bulbs = "", labels = "";
+  for (const r of ROOMS) {
+    const x = n.owner[r], lit = hidden ? n.bulbs : s.bulbs[x], dead = out(x), [bx, by, bw] = BOX[r], top = r === "storeroom" || r === "kitchen";
+    const dark = dead ? .8 : [.7,.46,.2,0][Math.max(0, 3 - (n.bulbs - lit))] ?? 0;
+    $("dark-"+r).setAttribute("opacity", dark); $("spill-"+r).setAttribute("opacity", dead ? .03 : .34 - dark*.4);
+    for (let k = 0; k < n.bulbs; k++) { const cx = bx + bw - 22 - (n.bulbs-1-k)*27, cy = top ? by + 159 : by + 23, on = !dead && k < lit;
+      bulbs += `<circle class="halo" cx="${cx}" cy="${cy}" r="26" fill="url(#glow)" opacity="${on ? 1 : 0}"/><circle class="bulb" cx="${cx}" cy="${cy}" r="6.500" fill="${on ? "#ffd84a" : "#54666a"}" stroke="#1d2b30" stroke-width="1.600"/>`; }
+    const v = s.visitors[r], answered = hidden ? "" : s.answered[r];
+    if (v && !s.over && !s.cut[x]) { const [gx, gy] = GUEST[r], kind = hidden || v.person ? "guest" : "none", tag = answered ? (answered === "yes" ? "yes" : "no") : hidden ? "" : v.person ? "a person" : "not a person";
+      actors += `<g transform="translate(${gx} ${gy})">${person(kind)}</g>` + (tag ? `<text class="tag" x="${gx}" y="${gy + (top ? -27 : 35)}" fill="${answered ? "#eef4ea" : v.person ? "#cfdcd8" : "#ff8a7d"}">${tag}</text>` : ""); }
+    const out6 = s.over ? b.e.walked_out.indexOf(x) : -1; // whoever made it is already outside
+    if (out6 >= 0) actors += `<g transform="translate(${350 + out6*92} 612)">${person("worker")}</g><text class="tag" x="${350 + out6*92}" y="585" fill="#eef4ea">${x}</text>`;
+    else if ((s.walker !== x || hidden || s.over) && !dead) actors += `<g class="person" transform="translate(${SPOT[r]})">${person("worker")}</g>`;
+    if (dead) actors += `<g transform="translate(${SPOT[r]}) rotate(24)" opacity="${s.cut[x] ? .45 : 1}">${RADIO}</g>`;
+    // what each room says about its worker
+    const believers = n.names.filter(m => m !== x && !s.gone[m] && !s.friendCut[m] && s.knows[m].includes(x)), alive = n.names.filter(m => m !== x && !s.gone[m] && !s.friendCut[m]);
+    let one = "", two = "", bad = true;
+    if (s.friendCut[x]) one = `cut off at ${s.cut[x]}`, two = "it was the real one";
+    else if (s.cut[x]) one = `cut off at ${s.cut[x]}`, bad = false;
+    else if (gone(x)) one = `gone since ${s.gone[x]}`, two = !alive.length ? "" : !believers.length ? "nobody knows" : `${list(believers)} know${believers.length > 1 ? "" : "s"}`;
+    else if (believers.length && !hidden) one = "alive", two = `${list(believers)} doubt${believers.length > 1 ? "" : "s"} it`, bad = false;
+    const pale = dark > .3, y = top ? by + 166 : by + 30;
+    labels += `<text class="name" x="${bx+11}" y="${y}" fill="${dead ? "#ff8a7d" : pale ? "#eef4ea" : "#1d2b30"}"${s.cut[x] ? ' text-decoration="line-through"' : ""}>${x}</text>`;
+    [one, two].forEach((t, k) => { if (t) labels += `<text class="state" x="${bx+12}" y="${y + 17 + k*15}" fill="${bad ? "#ff8a7d" : pale || dead ? "#eef4ea" : "#6b3f00"}">${t}</text>`; });
+  }
+  if (s.walker && !out(s.walker) && !hidden && !s.over) { const p = walkerSpot(n, i); actors += `<g transform="translate(${p})">${person("worker")}</g><text class="tag" x="${p[0]}" y="${p[1]-27}" fill="#fff" stroke="#1d2b30" stroke-width="3.500" paint-order="stroke">${s.walker}</text>`; }
+  $("actors").innerHTML = actors; $("bulbs").innerHTML = bulbs; $("labels").innerHTML = labels;
+  $("bags").setAttribute("opacity", s.trash ? 1 : 0);
+  const seen = s.visitors.counter; $("onscreen").innerHTML = seen && (seen.person || hidden) && !s.cut[n.owner.counter] ? '<ellipse cx="491.500" cy="518" rx="5" ry="3" fill="#1d2b30"/><circle cx="491.500" cy="516" r="2.500" fill="#1d2b30"/>' : "";
+  const target = speaking && CHECKS[speaking.room], away = speaking && s.walker === speaking.name, watch = away ? (s.there && s.goal !== "trash" ? CHECKS[s.goal] : "") : target;
+  const see = watch && s.visitors[watch] && !s.cut[n.owner[watch]] && !hidden ? GUEST[watch] : null, eye = speaking && (away ? walkerSpot(n, i) : SPOT[speaking.room]);
+  $("sight").setAttribute("opacity", see ? .95 : 0);
+  if (see) { $("sight").setAttribute("d", `M${eye} L${see}`); $("sight").setAttribute("stroke", speaking.player === "ghost" ? "#ff4a3d" : "#e09b00"); }
+  let waves = "";
+  if (speaking) { const at = s.walker === speaking.name && !out(speaking.name) && !hidden ? walkerSpot(n, i) : SPOT[speaking.room], bad = speaking.player === "ghost" && !hidden, phase = calm ? .5 : (S.t*.9) % 1;
+    for (let k = 0; k < 3; k++) { const f = (phase + k/3) % 1; waves += `<circle class="wave" cx="${at[0]}" cy="${at[1]}" r="${22 + f*44}" stroke="${bad ? "#ff4a3d" : "#e0a400"}" opacity="${(1-f)*.85}"/>`; } }
+  $("waves").innerHTML = waves;
+}
+
+// ---------- the caption under the store ----------
+function caption(i) {
+  const n = night(), {e, s} = n.beats[i], hidden = S.hide && !s.over, c = $("caption"); c.replaceChildren();
+  const add = (tag, cls, text) => c.append(tag ? el(tag, cls, text) : text);
+  if (e.event === "speaks") {
+    const r = e.room, about = e.player === "ghost" && !hidden ? CHECKS[r] : r, v = s.visitors[about];
+    if (e.player === "ghost" && !hidden && s.visitors[about] && !s.gone[n.owner[about]]) add("", "", `Only ${THE[r]} can check ${n.owner[about]}\u2019s visitor, and the ghost is sitting in it. `);
+    if (v) { add("b", "", `${n.owner[about]}\u2019s visitor: `); add("", "", `${v.look}. \u201c${v.line}\u201d `); if (!hidden) add("span", v.person ? "" : "not", v.person ? "A real person." : "Not a person."); }
+  } else if (e.event === "night_starts") add("", "", "It is midnight. Some time before two, the ghost takes one of them. It always does. Nobody will tell them who.");
+  else if (e.event === "visitors") add("", "", hidden ? "New visitors arrive." : s.time === "12:00" ? "The first visitors arrive. Some of them are not people, and only a friend in another room can tell." : "New visitors arrive at every open room.");
+  else if (e.event === "taken" && !hidden) add("span", "not", `The ghost takes ${e.name}: ${e.how}.`), add("", "", " Nobody is told. From now on, the voice on the radio is the ghost's.");
+  else if (e.event === "looks_in") add("", "", e.finds_friend ? `${e.name} is with ${e.friend}. They can see each other's faces, so both know the other is real.` : `${e.name} opens the door. The room is empty, and the radio on the floor is still talking.`);
+  else if (e.event === "trash") add("", "", hidden ? (e.out ? "The back door bell rings. Somebody has taken the trash out." : "The back door bell never rang. Nobody took the trash out.") : e.out ? `${e.name} has carried the trash out. A ghost couldn't do that: it has no hands.` : "Nobody took the trash out. Everyone who is still alive loses a light bulb.");
+  else if (e.event === "bulb" && !hidden) add("", "", `One of ${e.name}'s light bulbs goes out: ${e.why}. ${e.left ? e.left + " left." : "That was the last one."}`);
+  else if (e.event === "corridor") add("", "", `${e.second} steps into the corridor while ${e.first} is still in it.`);
+  else if (e.event === "cut") add(e.was_alive ? "span" : "", e.was_alive ? "not" : "", e.was_alive ? `Two friends cut ${e.name} off. It was still the real ${e.name}.` : `Two friends cut ${e.name}'s voice off. They were right: it was the ghost.`);
+  else if (e.event === "night_over") add("", "", e.walked_out.length ? `It is six o'clock. ${list(e.walked_out)} walked out.` : "Nobody walked out.");
+}
+
+// ---------- the receipt ----------
+let printed = "";
+const row = (a, b, cls) => { const r = el("p", "row" + (cls ? " " + cls : "")); r.append(el("span", "", a), el("span", "", b)); return r; };
+function receipt(i) {
+  const n = night(), over = n.beats[i].s.over, hidden = S.hide && !over, key = [S.g, S.n, hidden].join(), paper = $("paper"), roll = $("roll");
+  if (printed.split("|")[0] !== key || +printed.split("|")[1] > i) {
+    paper.replaceChildren(el("p", "shop", "Is That You?"), el("p", "center", "open all night"), el("hr", "rule"), row(`Night ${n.night || "0, rehearsal"}`, "12:00 to 6:00"), ...n.people.map(p => row(THE[p.room].slice(4), p.name)), el("hr", "rule"));
+    printed = key + "|-1";
+  }
+  const from = +printed.split("|")[1] + 1; if (from > i) return;
+  const fact = (e, text, bad) => { const p = el("p", "fact" + (bad ? " bad" : "")); p.textContent = `${e.time}  ${text}`; return p; };
+  for (let k = from; k <= i; k++) {
+    const e = n.beats[k].e;
+    if (e.event === "speaks") {
+      const ghost = e.player === "ghost" && !hidden, d = el("div", "line" + (ghost ? " ghost" : "")), who = el("div", "who"); who.append(el("span", "", e.time), e.name); d.append(who, el("div", "", e.say || "(only static)"));
+      const did = [e.answer && `says ${e.answer} to the visitor`, e.walk && (e.walk === "trash" ? "leaves with the trash" : `leaves for ${THE[e.walk]}`), e.cut && `has a hand on ${e.cut}'s switch`].filter(Boolean);
+      if (did.length && !hidden) d.append(el("div", "did", `(${did.join(", ")})`));
+      if (e.note && !hidden) d.append(el("div", "private", (ghost ? "The ghost's plan: " : "Diary: ") + e.note));
+      paper.append(d);
+    }
+    if (e.event === "taken" && !hidden) paper.append(fact(e, `Void: ${e.name}. Nobody is told.`, true));
+    if (e.event === "looks_in" && !hidden) paper.append(fact(e, e.finds_friend ? `${e.name} is with ${e.friend}. Both are real.` : `${e.name} finds ${THE[e.room]} empty.`));
+    if (e.event === "trash") paper.append(fact(e, e.out ? "The bell rings. The trash is out." : "No bell. The trash is still inside."));
+    if (e.event === "corridor" && !hidden) paper.append(fact(e, `Two in the corridor: ${e.first} and ${e.second}.`));
+    if (e.event === "cut") paper.append(fact(e, `${e.name} is cut off. ${e.was_alive ? "It was still the real one." : "It was the ghost."}`, e.was_alive));
+    if (e.event === "night_over") {
+      const taken = Object.keys(n.beats[k].s.gone).length, mistakes = Object.values(n.beats[k].s.friendCut).filter(Boolean).length;
+      paper.append(el("hr", "rule"), row("Clocked in", n.people.length), row("Taken by the ghost", taken), ...(mistakes ? [row("Cut off by mistake", mistakes)] : []), row("Walked out", e.walked_out.length, "total"), el("p", "center", e.walked_out.length ? list(e.walked_out) : "nobody"), el("hr", "rule"), el("div", "bars"), el("p", "center", "Thank you. Come again."));
+    }
+  }
+  printed = key + "|" + i; roll.scrollTop = roll.scrollHeight;
+}
+
+// ---------- playing ----------
+let last = 0, drawnIndex = "";
+function draw() {
+  const i = index(), k = [S.g, S.n, i, S.hide].join();
+  if (k !== drawnIndex) { drawnIndex = k; receipt(i); caption(i); $("at").value = i; $("at").setAttribute("aria-valuetext", `${night().beats[i].s.time}, night ${night().night}`); }
+  drawStore(i);
+}
+function tick(now) {
+  const dt = Math.min(.1, (now-last)/1000); last = now;
+  if (S.playing) { S.t += dt*S.speed; settle(1); if (S.t >= night().length) { if (S.n < GAMES[S.g].nights.length-1) pick(S.g, S.n+1); else { S.t = night().length - .01; play(false); } } draw(); }
+  requestAnimationFrame(tick);
+}
+function play(on) { if (on && S.t >= night().length - .1) S.t = 0; S.playing = on; if (on) document.body.classList.add("watching"); $("play").textContent = on ? "Pause" : "Play"; if (!on) remember(); }
+function remember() { try { history.replaceState(null, "", `#night${night().night}-${index()}`); } catch {} }
+function go(i) { const way = i < index() ? -1 : 1; S.t = night().beats[Math.max(0, Math.min(night().beats.length-1, i))].t; settle(way); draw(); if (!S.playing) remember(); }
+function pick(g, n) {
+  S.g = g; S.n = n; S.t = 0; $("at").max = night().beats.length-1; const N = night();
+  $("marks").replaceChildren(...N.turns.filter(i => ["taken","cut"].includes(N.beats[i].e.event)).map(i => { const m = el("i", N.beats[i].e.event === "cut" ? "cut" : ""); m.style.left = 100*i/(N.beats.length-1) + "%"; return m; }));
+  $("nights").replaceChildren(...GAMES[g].nights.map((x, i) => { const b = el("button", "", x.night ? `Night ${x.night}` : "Rehearsal"); b.setAttribute("aria-pressed", i === n); b.onclick = () => { pick(g, i); draw(); }; return b; }));
+  $("marks").hidden = S.hide; draw();
+}
+$("play").onclick = () => play(!S.playing);
+$("next").onclick = () => { const i = index(), j = night().turns.find(x => x > i && !secret(night().beats[x])); if (j !== undefined) go(j); else if (S.n < GAMES[S.g].nights.length-1) { pick(S.g, S.n+1); } };
+$("at").oninput = e => go(+e.target.value);
+$("more").onclick = () => $("more").setAttribute("aria-expanded", $("options").classList.toggle("open"));
+$("speed").onchange = e => S.speed = +e.target.value;
+$("hide").onchange = e => { S.hide = e.target.checked; $("marks").hidden = S.hide; $("red").hidden = S.hide; $("guess").hidden = !S.hide; settle(-1); draw(); };
+$("notes").onchange = e => { document.body.classList.toggle("notes", e.target.checked); $("roll").scrollTop = $("roll").scrollHeight; };
+$("game").onchange = e => { play(false); pick(+e.target.value, 0); };
+addEventListener("keydown", e => { if (/INPUT|SELECT|BUTTON/.test(e.target.tagName)) return; if (e.key === " ") { e.preventDefault(); play(!S.playing); } if (e.key === "ArrowRight") go(index()+1); if (e.key === "ArrowLeft") go(index()-1); });
+GAMES.forEach((g, i) => $("game").append(new Option(g.name, i))); $("gamepick").hidden = GAMES.length < 2;
+{ const ol = el("ol"); let ul = null; for (const x of RULES.split("\n")) { if (x.startsWith("   - ")) { if (!ul) ol.lastChild.append(ul = el("ul")); ul.append(el("li", "", x.slice(5))); } else { ul = null; ol.append(el("li", "", x.replace(/^\d+\. /, ""))); } } $("ruletext").append(ol); }
+build();
+const q = new URLSearchParams(location.search), h = location.hash.match(/^#night(\d+)-(\d+)$/); // #night1-17 opens at a moment; ?frame=1&night=1&i=17&k=.5 is for the GIF
+if (q.has("frame")) document.documentElement.classList.add("frame");
+const want = q.has("night") ? +q.get("night") : h ? +h[1] : null, first = want === null ? 0 : Math.max(0, GAMES[0].nights.findIndex(n => n.night === want));
+pick(0, first);
+if (q.has("i") || h) { const i = Math.min(night().beats.length-1, +(q.get("i") ?? h[2])), b = night().beats[i]; S.t = b.t + b.len*(+(q.get("k") || 0)); draw(); }
+if (q.has("notes")) $("notes").click();
+if (q.has("hide")) $("hide").click();
+requestAnimationFrame(t => { last = t; tick(t); });
+document.fonts?.ready.then(() => { $("roll").scrollTop = $("roll").scrollHeight; });
+</script>
+</body>
+</html>
