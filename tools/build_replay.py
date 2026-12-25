@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from gamelog import ROOT, all_games, load
+from gamelog import ROOT, all_games, load, strange_moments
 
 sys.path.insert(0, str(ROOT))
 from is_that_you import BULBS, RULES  # noqa: E402
@@ -14,7 +14,7 @@ SITE = "https://prakhar0517.github.io/is-that-you"
 
 
 def build(games, out):
-    data = [{"name": g["name"], "nights": [{k: n[k] for k in ("night", "people", "bulbs", "events")} for n in g["nights"]]} for g in games]
+    data = [{"name": g["name"], "nights": [{k: n[k] for k in ("night", "people", "bulbs", "events")} for n in g["nights"]], "moments": strange_moments(g)} for g in games]
     safe = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")  # nothing a player says can end the script
     font = lambda name: base64.b64encode((ROOT / "tools" / "fonts" / name).read_bytes()).decode()
     page = (ROOT / "tools" / "replay_template.html").read_text(encoding="utf-8")

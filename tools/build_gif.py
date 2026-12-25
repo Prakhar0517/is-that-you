@@ -1,4 +1,4 @@
-"""Films docs/index.html with headless Chrome or Edge into docs/replay.gif, and takes docs/preview.png for link previews. Needs Pillow.
+"""Films docs/index.html with headless Chrome or Edge into docs/replay.gif. Needs Pillow. The pictures in the README come from build_pictures.py.
 
     python tools/build_gif.py            the night with the most drama, its most important moments
     python tools/build_gif.py 2 18-34    night 2, moments 18 to 34. The replay's address shows them as #night2-18 when paused
@@ -44,26 +44,29 @@ def hold(e):
     return {"night_over": 4000, "night_starts": 1600}.get(e["event"], 1700)
 
 
-def film(browser, folder, shots, w, h):
-    """Several moments stacked in one tall page, so the browser starts only a few times. shots: (night, moment, how far into it)"""
-    page, images = (ROOT / "docs" / "index.html").as_uri(), []
-    for i in range(0, len(shots), PER_SHEET):
-        part = shots[i:i + PER_SHEET]
+def find_browser():
+    browser = next((b for b in BROWSERS if Path(b).exists() or shutil.which(b)), None)
+    return browser or sys.exit("Chrome or Edge was not found")
+
+
+def shoot(browser, folder, addresses, w, h):
+    """One picture of each address. Several are stacked in one tall page, so the browser starts only a few times."""
+    images = []
+    for i in range(0, len(addresses), PER_SHEET):
+        part = addresses[i:i + PER_SHEET]
         html, png = folder / f"{w}-{i}.html", folder / f"{w}-{i}.png"
         html.write_text("<style>body{margin:0}iframe{display:block;border:0}</style>" + "".join(
-            f'<iframe width={w} height={h} src="{page}?frame=1&night={n}&i={m}&k={k}"></iframe>' for n, m, k in part), encoding="utf-8")
+            f'<iframe width={w} height={h} src="{x}"></iframe>' for x in part), encoding="utf-8")
         subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--allow-file-access-from-files",
-                        f"--user-data-dir={folder / 'profile'}", f"--window-size={w},{h * len(part)}", "--virtual-time-budget=6000",
-                        f"--screenshot={png}", html.as_uri()], capture_output=True, timeout=180, check=True)
-        whole = Image.open(png).convert("RGB")
+                        "--default-background-color=00000000", f"--user-data-dir={folder / 'profile'}", f"--window-size={w},{h * len(part)}",
+                        "--virtual-time-budget=6000", f"--screenshot={png}", html.as_uri()], capture_output=True, timeout=180, check=True)
+        whole = Image.open(png).convert("RGBA")
         images += [whole.crop((0, h * j, w, h * (j + 1))) for j in range(len(part))]
     return images
 
 
 def main():
-    browser = next((b for b in BROWSERS if Path(b).exists() or shutil.which(b)), None)
-    if not browser:
-        sys.exit("Chrome or Edge was not found")
+    browser = find_browser()
     nights = all_games()[0]["nights"]
     night = next(n for n in nights if n["night"] == int(sys.argv[1])) if len(sys.argv) > 1 else best_night(nights)
     if len(sys.argv) > 2:
@@ -72,12 +75,10 @@ def main():
     else:
         chosen = moments(night)
     events = night["events"]
-    lies = [i for i in chosen if events[i]["event"] == "speaks" and events[i]["player"] == "ghost"]
+    page = (ROOT / "docs" / "index.html").as_uri()
+    shots = [f"{page}?frame=1&night={night['night']}&i={i}&k={.35 if events[i]['event'] == 'speaks' else .62}" for i in chosen]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        frames = film(browser, Path(d), [(night["night"], i, .62 if events[i]["event"] != "speaks" else .35) for i in chosen], W, H)
-        preview = film(browser, Path(d), [(night["night"], (lies or chosen)[0], .35)], 1200, 630)[0]
-    preview.save(ROOT / "docs" / "preview.png")
-    frames = [im.quantize(160, dither=Image.Dither.NONE) for im in frames]
+        frames = [im.convert("RGB").quantize(160, dither=Image.Dither.NONE) for im in shoot(browser, Path(d), shots, W, H)]
     out = ROOT / "docs" / "replay.gif"
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=[hold(events[i]) for i in chosen], loop=0, optimize=True)
     print(f"night {night['night']}, {len(frames)} moments, {sum(hold(events[i]) for i in chosen) / 1000:.0f} seconds, {out.stat().st_size / 1e6:.1f} MB")

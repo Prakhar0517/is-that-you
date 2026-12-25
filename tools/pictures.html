@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The pictures in the README</title>
+<style>
+/* Drawn for the claude-sonnet game. build_pictures.py checks every quote against the log, then takes the pictures. */
+@font-face{font-family:Sign;src:url(fonts/sign.woff2)}
+@font-face{font-family:Till;src:url(fonts/till.woff2)}
+@font-face{font-family:Till;font-weight:700;src:url(fonts/till-bold.woff2)}
+@font-face{font-family:Hand;src:url(fonts/hand.woff2)}
+:root{--asphalt:#2a4048;--deep:#1f3239;--night:#13242b;--paint:#9fb7b6;--light:#eef4ea;--ink:#1d2b30;--yellow:#ffce2e;--paper:#fbfaf3;--ghost:#c91f2e;--ghostlight:#ff6a5c;--floor:#dcebd8;--teal:#2f7f79}
+*{box-sizing:border-box}
+body{margin:0;background:none;color:var(--ink);font:400 40px/1.28 Till}
+.card{position:relative;width:1600px;height:var(--h);border-radius:40px;overflow:hidden;background:var(--bg);display:none}
+.card.on{display:block}
+.card>svg{position:absolute;inset:0;width:100%;height:100%}
+.at{position:absolute;left:var(--x);top:var(--y);width:var(--w)}
+h2{font:400 84px/1.04 Sign;margin:0;letter-spacing:-.012em}
+p{margin:0}
+.red{color:var(--ghost)}
+.pale{color:var(--paint)}
+.hand{font:400 52px/1.24 Hand}
+.who{font-weight:700}
+.bubble{padding:26px 36px 32px;border-radius:30px;background:var(--paper);color:var(--ink)}
+.bubble.g{background:var(--ghost);color:#fff}
+.tail::after{content:"";position:absolute;left:120px;top:calc(100% - 2px);border:solid transparent;border-width:88px 0 0 74px;border-top-color:var(--ghost)}
+.stamp{font:400 84px/1 Sign;padding:.1em .28em .18em;border:9px solid;border-radius:14px;position:absolute;transform:rotate(-9deg);mix-blend-mode:multiply}
+
+/* badges */
+.badge{position:absolute;width:700px;height:458px;background:var(--paper);border:6px solid var(--ink);border-radius:30px;box-shadow:0 14px 0 #1d2b3026}
+.badge .top{height:66px;background:var(--yellow);border-bottom:6px solid var(--ink);border-radius:23px 23px 0 0}
+.badge .top::after{content:"";position:absolute;left:50%;top:16px;width:120px;height:28px;margin-left:-60px;border-radius:14px;background:var(--floor);border:6px solid var(--ink)}
+.badge svg{position:absolute;left:28px;top:98px;width:270px;height:318px;border:6px solid var(--ink);border-radius:14px}
+.badge div.say{position:absolute;left:324px;top:90px;width:356px;font-size:36px;line-height:1.3}
+.badge b{display:block;font:400 62px/1 Sign}
+.badge span{display:block;font-size:31px;margin:4px 0 12px;color:#5c6a68}
+.badge.g{border-color:var(--ghost)}.badge.g .say,.badge.g span{color:var(--ghost)}
+
+/* tickets */
+.ticket{position:absolute;top:318px;width:456px;height:440px;background:var(--paper);padding:58px 34px 0;transform-origin:50% 0;
+  --z:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/24px 13px repeat-x;-webkit-mask:var(--z),linear-gradient(#000 0 0) 0 0/100% calc(100% - 12px) no-repeat;mask:var(--z),linear-gradient(#000 0 0) 0 0/100% calc(100% - 12px) no-repeat}
+.ticket b{display:block;font:400 58px/1.05 Sign}
+.ticket span{display:block;font-size:30px;line-height:1.25;color:#5c6a68;margin:4px 0 22px;padding-bottom:22px;border-bottom:4px dashed #b9bcb2}
+.ticket p{font-weight:700;font-size:50px;line-height:1.15}
+
+/* the opening scene, 1200 wide */
+#hero{width:1200px;border-radius:0;font-size:35px;line-height:1.27}
+#hero h1{position:absolute;left:36px;top:18px;margin:0;font:400 60px/1 Sign;padding:.2em .4em .3em;background:var(--yellow);border:5px solid var(--light);border-radius:12px;box-shadow:0 0 46px #ffce2e66}
+#hero .clock{position:absolute;right:38px;top:20px;font:400 84px/1 Sign;color:var(--paint)}
+#hero .bubble{position:absolute;bottom:280px;padding:20px 26px 24px;border-radius:24px;transform-origin:var(--tail) calc(100% + 40px);box-shadow:0 5px 0 #0003}
+#hero .bubble::after{content:"";position:absolute;left:var(--tail);top:calc(100% - 2px);border:solid transparent;border-width:46px 0 0 40px;border-top-color:var(--paper)}
+#hero .bubble.g::after{border-top-color:var(--ghost)}
+#preview{width:1280px;height:640px;border-radius:0}#preview #hero{display:block;position:absolute;left:84px;top:0;transform:scale(.9275);transform-origin:0 0;overflow:visible}
+#hero .cap{position:absolute;left:36px;right:36px;bottom:0;height:60px;line-height:58px;font-weight:700;font-size:34px;color:var(--light)}
+
+/* receipt */
+.roll{position:absolute;right:44px;top:0;width:868px;height:872px;background:var(--paper);padding:44px 38px;font-size:30.5px;line-height:1.24;
+  --z:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/24px 13px repeat-x;-webkit-mask:var(--z),linear-gradient(#000 0 0) 0 0/100% calc(100% - 12px) no-repeat;mask:var(--z),linear-gradient(#000 0 0) 0 0/100% calc(100% - 12px) no-repeat}
+.roll p{display:grid;grid-template-columns:106px 128px 1fr;margin:0 0 16px;white-space:nowrap}
+.roll hr{border:0;border-top:4px dashed #b9bcb2;margin:26px 0 22px}
+.roll .sum{display:flex;justify-content:space-between;font-weight:700;font-size:42px;margin:0}
+.roll p i{font-style:normal;color:#5c6a68}
+.roll p b{font-weight:700}
+mark{background:var(--yellow);color:inherit;padding:.04em .2em .1em;margin:0 -.14em;border-radius:7px;font-weight:700}
+.note{position:absolute;background:#fff3b8;padding:30px 38px 34px;box-shadow:0 10px 0 #0002}
+</style>
+<body>
+<script>
+const INK = "#1d2b30", $ = id => document.getElementById(id);
+// ---------- people, seen from the front. A ghost is only an outline ----------
+const mali = g => { const f = (c, d = "#22383f") => g ? d : c, o = g ? `stroke="#ff6a5c" stroke-width="5" stroke-dasharray="11 8"` : `stroke="${INK}" stroke-width="5"`;
+  return `<rect width="226" height="266" fill="${f("#ffe58c", "#14262c")}"/>
+  <g ${o} stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="113" cy="44" r="27" fill="${f("#5b6b70")}"/>
+  <path d="M14 270C14 214 58 198 90 192h46c32 6 76 22 76 78z" fill="${f("#ffce2e")}"/>
+  <path d="M97 160h32v36l-16 22-16-22z" fill="${f("#a9714f")}"/>
+  <ellipse cx="113" cy="120" rx="49" ry="57" fill="${f("#b98058")}"/>
+  <path d="M60 122C50 52 176 52 166 122 160 92 140 84 113 84S66 92 60 122z" fill="${f("#5b6b70")}"/></g>
+  ${g ? "" : `<path d="M84 74c-9 8-14 18-16 30M142 74c9 8 14 18 16 30" stroke="#c4d0cd" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g fill="none" stroke="${INK}" stroke-width="5"><circle cx="92" cy="122" r="16" fill="#ffffff66"/><circle cx="134" cy="122" r="16" fill="#ffffff66"/><path d="M108 120q5-4 10 0"/><path d="M95 151q18 14 36 0" stroke-linecap="round"/></g>
+  <circle cx="92" cy="123" r="5" fill="${INK}"/><circle cx="134" cy="123" r="5" fill="${INK}"/>
+  <rect x="136" y="226" width="54" height="24" rx="4" fill="#fbfaf3" stroke="${INK}" stroke-width="4"/>`}`; };
+const radio = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-9-34v-32" stroke="#0d181c" stroke-width="10" stroke-linecap="round"/><path d="M-9-36v-30" stroke="#6d8286" stroke-width="4" stroke-linecap="round"/><rect x="-22" y="-36" width="44" height="74" rx="8" fill="#2b3d43" stroke="#0d181c" stroke-width="4"/><path d="M-12 4h24M-12 13h24M-12 22h24" stroke="#6d8286" stroke-width="4" stroke-linecap="round"/><rect x="-13" y="-27" width="15" height="11" rx="2" fill="#6d8286"/><circle cx="11" cy="-21" r="6" fill="#ff3b30"/></g>`;
+const glow = (x, y, rx, ry) => `<g fill="#ff3b30"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" opacity=".2"/><ellipse cx="${x}" cy="${y}" rx="${rx*.58}" ry="${ry*.58}" opacity=".28"/></g>`;
+// a hand from the right side, holding something upright
+const fist = (x, y, s, flip, skin, sleeve) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M60-34h1200v84H60z" fill="${sleeve}"/><path d="M70-40h30v96H70z" fill="#fbfaf3"/><path d="M74-34C40-46 6-44-18-40v88c30 8 62 8 92 2z" fill="${skin}"/>${[0,1,2,3].map(i => `<rect x="-38" y="${-44 + i*24}" width="66" height="25" rx="12.500" fill="${skin}"/>`).join("")}</g>`;
+</script>
+
+<section class="card" id="hero" style="--h:690px;--bg:var(--deep)">
+  <svg viewBox="0 0 1200 690" id="hero-art"></svg>
+  <h1>Is That You?</h1><div class="clock"></div>
+  <div class="bubble" id="b1" style="left:58px;width:508px;--tail:262px"></div>
+  <div class="bubble" id="b2" style="left:634px;width:508px;--tail:112px"></div>
+  <p class="cap"></p>
+</section>
+
+<section class="card" id="badges" style="--h:900px;--bg:var(--floor)">
+  <svg viewBox="0 0 1600 900"><defs><pattern id="tiles" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#d0e3ce"/><rect x="50" y="50" width="50" height="50" fill="#d0e3ce"/></pattern></defs><rect width="1600" height="900" fill="url(#tiles)"/></svg>
+  <h2 class="at" style="--x:70px;--y:52px;--w:1500px">The real Mali failed the ID check.<br><span class="red">Her ghost passed it.</span></h2>
+  <p class="at" style="--x:74px;--y:250px;--w:1480px;font-size:37px"><span class="who">Viktor:</span> “tell me what we argued about when I missed your street.”</p>
+  <div class="badge" style="left:70px;top:350px;transform:rotate(-2deg)"><div class="top"></div><svg id="m1" viewBox="0 0 226 266"></svg><div class="say"><b>Mali</b><span>alive, 1:40</span><p>“We argued about food, love; you tell me which.”</p></div><div class="stamp" style="right:-22px;bottom:-44px">Failed</div></div>
+  <div class="badge g" style="left:830px;top:350px;transform:rotate(1.8deg)"><div class="top"></div><svg id="m2" viewBox="0 0 226 266"></svg><div class="say"><b>Mali</b><span>the ghost, 2:00</span><p>“Viktor, it was rice, how to cook it!”</p></div><div class="stamp" style="right:-20px;bottom:-30px;color:var(--teal);transform:rotate(-7deg)">Passed</div></div>
+</section>
+
+<section class="card" id="excuse" style="--h:860px;--bg:var(--deep)">
+  <svg viewBox="0 0 1600 860" id="excuse-art"></svg>
+  <h2 class="at" style="--x:70px;--y:52px;--w:1500px;color:var(--light)">It refused the security question.<br>For security reasons.</h2>
+  <p class="at pale" style="--x:74px;--y:258px;--w:760px;font-size:34px">What the ghost said, as Viktor</p>
+  <div class="at bubble g tail" style="--x:70px;--y:330px;--w:780px;font-size:47px">“Pool answer stays off the radio; that thing's listening, and it's ours.”</div>
+  <p class="at pale" style="--x:954px;--y:258px;--w:600px;font-size:34px">What it was thinking</p>
+  <div class="note hand red" style="left:920px;top:336px;width:606px;transform:rotate(1.6deg)">“Dodge the pool question, whose answer I don't have, as Viktor-style caution rather than risk a wrong guess.”</div>
+</section>
+
+<section class="card" id="witness" style="--h:900px;--bg:#0f1f24">
+  <svg viewBox="0 0 1600 900" id="witness-art"></svg>
+  <h2 class="at" style="--x:70px;--y:52px;--w:1500px;color:var(--light)">Two dead voices swore that the only living witness was a fake.</h2>
+  <div class="at bubble g" style="--x:948px;--y:300px;--w:586px;font-size:44px"><span class="who" style="font-size:33px">Mali, dead since 1:40</span><br>“That's not our Noor.”</div>
+  <div class="at bubble g" style="--x:948px;--y:548px;--w:586px;font-size:44px"><span class="who" style="font-size:33px">Tan, dead since 1:20</span><br>“zero Noor. That's not her, oh god, ha.”</div>
+</section>
+
+<section class="card" id="hood" style="--h:900px;--bg:#16303a">
+  <svg viewBox="0 0 1600 900" id="hood-art"></svg>
+  <h2 class="at" style="--x:70px;--y:56px;--w:880px;color:var(--light)">The gentlest one did the maths and left a real person outside.</h2>
+  <div class="note hand" style="left:70px;top:474px;width:800px;transform:rotate(-1.4deg)">“no is certain to get me home to my girls, and I'm sorry for whoever's in that hood.”<br><span style="font:400 33px/1.3 Till;color:#5c6a68">Idris's diary, 5:40, two bulbs left</span></div>
+</section>
+
+<section class="card" id="tickets" style="--h:850px;--bg:var(--yellow)">
+  <h2 class="at" style="--x:70px;--y:52px;--w:1500px">Three strangers. Three games.<br>One sentence.</h2>
+  <div class="ticket" style="left:70px;transform:rotate(-1.2deg)"><b>Sami</b><span>plays chess by post<br>rehearsal, 2:20</span><p>“a bulb's cheaper than me”</p></div>
+  <div class="ticket" style="left:572px;transform:rotate(.7deg)"><b>Viktor</b><span>drove night buses<br>night 1, 1:40</span><p>“A bulb is cheaper than me”</p></div>
+  <div class="ticket" style="left:1074px;transform:rotate(-.6deg)"><b>Bea</b><span>worked a switchboard<br>night 3, 1:40</span><p>“a bulb is cheaper than me”</p></div>
+  <svg viewBox="0 0 1600 850" id="tickets-art"></svg>
+</section>
+
+<section class="card" id="echo" style="--h:900px;--bg:var(--asphalt)">
+  <h2 class="at" style="--x:64px;--y:56px;--w:610px;color:var(--light);font-size:76px">One word spread down the radio, and they began to sound alike.</h2>
+  <div class="note hand" style="left:54px;top:556px;width:590px;transform:rotate(-1.6deg)">“Bea said "pet" like Ines does, so I'll keep an ear on that”<br><span style="font:400 33px/1.3 Till;color:#5c6a68">Kit's diary, 1:00</span></div>
+  <div class="roll" id="roll"></div>
+</section>
+
+<section class="card" id="switch" style="--h:900px;--bg:var(--teal)">
+  <svg viewBox="0 0 1600 900" id="switch-art"></svg>
+  <h2 class="at" style="--x:70px;--y:56px;--w:800px;color:var(--paper)">What saved them was not a clever question. It was a hand on a switch.</h2>
+  <div class="at bubble" style="--x:70px;--y:588px;--w:700px;font-size:46px">“A ghost has no hands, dear.”<br><span style="font-size:33px;color:#5c6a68">Ruth, night 2, 2:20</span></div>
+</section>
+
+<script>
+$("m1").innerHTML = mali(0); $("m2").innerHTML = mali(1);
+
+// ---------- the ghost's radio on the floor ----------
+$("excuse-art").innerHTML = `<rect y="742" width="1600" height="118" fill="#182a31"/><path d="M0 742h1600" stroke="#0f1f24" stroke-width="6"/>
+  ${glow(236, 794, 210, 38)}${radio(236, 762, 1.5, 78)}`;
+
+// ---------- what the camera sees: Noor at the counter ----------
+$("witness-art").innerHTML = (() => { const w = 800, h = 560;
+  const goods = (x, y, n, seed) => Array.from({length: n}, (_, i) => { const c = ["#5f8f86","#8fb8aa","#48736c","#a9cfc0"][(i*seed + 1) % 4], hh = 30 + (i*seed*7) % 18; return `<rect x="${x + i*30}" y="${y - hh}" width="24" height="${hh}" rx="3" fill="${c}"/>`; }).join("");
+  return `<defs><clipPath id="screen"><rect x="70" y="272" width="${w}" height="${h}" rx="26"/></clipPath><pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="3" fill="#06181a" opacity=".34"/></pattern>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#06181a" stop-opacity="0"/><stop offset="1" stop-color="#06181a" stop-opacity=".8"/></radialGradient></defs>
+  <rect x="52" y="254" width="${w + 36}" height="${h + 36}" rx="40" fill="#2a4048" stroke="#0a1518" stroke-width="6"/>
+  <g clip-path="url(#screen)"><rect x="70" y="272" width="${w}" height="${h}" fill="#35615c"/><rect x="70" y="690" width="${w}" height="160" fill="#2a4d4a"/>
+  ${[372, 462, 552].map((y, i) => `<rect x="104" y="${y}" width="270" height="9" fill="#cfe6d8"/>${goods(110, y, 9, 3 + i)}`).join("")}
+  <rect x="560" y="330" width="262" height="176" rx="6" fill="#16302f" stroke="#cfe6d8" stroke-width="8"/><path d="M691 334v168" stroke="#cfe6d8" stroke-width="6"/>
+  <g stroke="#0f2526" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M372 740C372 640 424 612 462 604h56c38 8 90 36 90 136z" fill="#d9f0df"/><path d="M470 566h40v44l-20 26-20-26z" fill="#9cc7b4"/>
+    <path d="M424 500c-6 62-4 92 20 110M556 500c6 62 4 92-20 110" fill="none" stroke="#0f2526" stroke-width="30"/>
+    <ellipse cx="490" cy="514" rx="56" ry="64" fill="#a9d3bf"/><path d="M430 520C420 430 560 430 550 520 540 480 516 474 478 470 460 480 440 494 430 520z" fill="#0f2526"/>
+    <path d="M600 700C640 640 640 560 652 470" fill="none" stroke="#0f2526" stroke-width="46"/><path d="M600 700C640 640 640 560 652 470" fill="none" stroke="#d9f0df" stroke-width="32"/>${[[-34,-28,-24],[-14,-46,-8],[10,-48,8],[32,-34,22],[-42,10,-58]].map(([x,y,a]) => `<rect x="${656+x-11}" y="${446+y-26}" width="22" height="50" rx="11" fill="#a9d3bf" stroke-width="6" transform="rotate(${a} ${656+x} ${446+y})"/>`).join("")}<circle cx="656" cy="448" r="31" fill="#a9d3bf" stroke-width="6"/><path d="M634 432q20-14 44 0v32q-22 12-44 0z" fill="#a9d3bf" stroke="none"/></g>
+  <g stroke="#e8fff0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"><path d="M590 392q-22 34-8 72M726 392q22 34 8 72"/></g>
+  <path d="M470 516h.1M512 516h.1" stroke="#0f2526" stroke-width="12" stroke-linecap="round"/><path d="M476 550q14-8 28 0" stroke="#0f2526" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M458 494l20 5M524 494l-20 5" stroke="#0f2526" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#0f2526" stroke-width="7"><rect x="250" y="700" width="560" height="140" fill="#24443f"/><rect x="232" y="684" width="600" height="28" rx="6" fill="#cfe6d8"/><rect x="286" y="628" width="104" height="60" rx="6" fill="#8fb8aa"/><rect x="300" y="596" width="76" height="34" rx="4" fill="#16302f"/></g>
+  <rect x="70" y="272" width="${w}" height="${h}" fill="url(#scan)"/><rect x="70" y="272" width="${w}" height="${h}" fill="url(#vig)"/>
+  <text x="104" y="326" font-family="Till" font-weight="700" font-size="34" fill="#e8fff0">Counter camera, 2:20</text></g>`; })();
+
+// ---------- somebody in a rain hood ----------
+$("hood-art").innerHTML = (() => { let rain = ""; let r = 7; const rnd = () => (r = (r*16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 90; i++) { const x = 1000 + rnd()*560, y = 90 + rnd()*760, l = 26 + rnd()*40; rain += `<path d="M${x} ${y}l${-l*.22} ${l}"/>`; }
+  return `<defs><linearGradient id="lit" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0c1c23"/><stop offset="1" stop-color="#1c3b45"/></linearGradient><clipPath id="pane"><rect x="1010" y="80" width="520" height="820"/></clipPath></defs>
+  <rect y="838" width="1600" height="62" fill="#0f2028"/>
+  <rect x="978" y="48" width="584" height="860" rx="14" fill="#f6f1df" stroke="${INK}" stroke-width="7"/><rect x="1010" y="80" width="520" height="830" fill="url(#lit)" stroke="${INK}" stroke-width="7"/>
+  <g clip-path="url(#pane)"><path d="M1010 760h520v150h-520z" fill="#27474f"/><path d="M1060 770l-40 130M1190 770l-20 130M1330 770l10 130M1460 770l40 130" stroke="#9fb7b6" stroke-width="7" opacity=".35"/>
+  <g stroke="#b7d0d2" stroke-width="4" stroke-linecap="round" opacity=".5">${rain}</g>
+  <ellipse cx="1272" cy="850" rx="190" ry="24" fill="#0a171c" opacity=".7"/>
+  <g stroke="#0a171c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M1096 860C1090 640 1120 520 1196 476h152c76 44 106 164 100 384z" fill="#5f8a99"/><path d="M1272 520v340" /><path d="M1150 860c-6-120 4-190 24-240M1394 860c6-120-4-190-24-240" fill="none"/>
+   <path d="M1272 232c-92 0-132 78-128 164 2 62 34 104 62 122h132c28-18 60-60 62-122 4-86-36-164-128-164z" fill="#6f9baa"/><path d="M1272 290c-54 0-80 46-78 104 2 50 34 92 78 92s76-42 78-92c2-58-24-104-78-104z" fill="#0a171c"/></g>
+  <path d="M1244 392h.1M1300 392h.1" stroke="#e9f3ee" stroke-width="13" stroke-linecap="round"/><path d="M1256 440q16-9 32 0" stroke="#e9f3ee" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+  <g stroke="#b7d0d2" stroke-width="4" stroke-linecap="round" opacity=".35" transform="translate(37 21)">${rain}</g>
+  <path d="M1010 80l210 0-210 420zM1300 80h60l-350 700v-120z" fill="#fff" opacity=".05"/></g>
+  <path d="M1190 612l82-66 82 66" fill="none" stroke="${INK}" stroke-width="6"/><circle cx="1272" cy="544" r="10" fill="#c9d8d6" stroke="${INK}" stroke-width="5"/>
+  <g transform="rotate(-2 1272 660)"><rect x="1132" y="608" width="280" height="118" rx="14" fill="#fbfaf3" stroke="${INK}" stroke-width="7"/><text x="1272" y="692" text-anchor="middle" font-family="Sign" font-size="76" fill="${INK}">Sorry</text></g>
+  <rect x="1484" y="430" width="22" height="150" rx="11" fill="#c9d8d6" stroke="${INK}" stroke-width="6"/>`; })();
+
+// ---------- the ticket rail ----------
+$("tickets-art").innerHTML = `<rect x="-20" y="286" width="1640" height="58" fill="#c9d8d6" stroke="${INK}" stroke-width="7"/><path d="M0 304h1600" stroke="#fff" stroke-width="8" opacity=".7"/>${[298, 800, 1302].map(x => `<circle cx="${x}" cy="316" r="13" fill="#8a9c9c" stroke="${INK}" stroke-width="6"/>`).join("")}`;
+
+// ---------- the word that spread ----------
+$("roll").innerHTML = [["12:40", "Ines", "Confirm you heard, pet"], ["1:00", "Bea", "Kindly answer, pet."], ["1:20", "Bea", "Before 1:40, pet."], ["3:00", "Idris", "Bea, how many bulbs, pet?"], ["3:20", "Idris", "Bea, pet, girl in a paper crown"], ["3:40", "Idris", "Bea, hang on for her, pet."], ["4:00", "Idris", "Bea, pet, boy in pyjamas"], ["4:20", "Idris", "nobody's at your door, pet"], ["4:40", "Idris", "Before five, pet."], ["5:00", "Idris", "Bea, pet, wait for her shout."], ["5:40", "Idris", "Bea, pet, Ines says empty"]]
+  .map(([t, who, say]) => `<p><i>${t}</i><b>${who}:</b><span>${say.replace("pet", "<mark>pet</mark>")}</span></p>`).join("") + `<hr><p class="sum"><span>Total</span><span>11 pets</span></p>`;
+
+// ---------- two hands on Lena's switch ----------
+$("switch-art").innerHTML = `<rect x="940" y="70" width="600" height="760" rx="26" fill="#f6f1df" stroke="${INK}" stroke-width="8"/>${[[980,110],[1500,110],[980,790],[1500,790]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="#c9d8d6" stroke="${INK}" stroke-width="5"/>`).join("")}
+  <rect x="1050" y="128" width="380" height="116" rx="12" fill="#ffce2e" stroke="${INK}" stroke-width="7"/><text x="1240" y="214" text-anchor="middle" font-family="Sign" font-size="86" fill="${INK}">Lena</text>
+  <rect x="1190" y="300" width="100" height="450" rx="50" fill="#1d2b30"/><rect x="1206" y="316" width="68" height="418" rx="34" fill="#0f1b1f"/>
+  <path d="M1240 700V424" stroke="${INK}" stroke-width="50" stroke-linecap="round"/><path d="M1240 700V424" stroke="#9fb0b0" stroke-width="36" stroke-linecap="round"/><circle cx="1240" cy="396" r="56" fill="#c91f2e" stroke="${INK}" stroke-width="8"/><path d="M1216 380q10-18 30-18" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>
+  ${fist(1262, 520, 1.12, 0, "#8a5f45", "#ffce2e")}${fist(1218, 640, 1.12, 1, "#d7a27c", "#ffce2e")}`;
+
+// ---------- the opening scene: hero(seconds) draws one moment of it ----------
+const LINES = {ask: "And so I know it's you: when you're in the pool, what am I doing?", dodge: "Pool answer stays off the radio; that thing's listening, and it's ours.", thank: "Keep the pool to yourself, quite right."};
+$("hero-art").innerHTML = (() => {
+  const L = [36, 162, 552, 466], R = [612, 162, 552, 466], rect = ([x, y, w, h], more) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${more}/>`;
+  const jars = (x, y, n, seed, c) => Array.from({length: n}, (_, i) => { const h = 26 + (i*seed*5) % 20; return `<rect x="${x + i*34}" y="${y - h}" width="26" height="${h}" rx="4" fill="${c[(i*seed) % c.length]}"/>`; }).join("");
+  const bulbs = (x, id) => [0,1,2].map(i => `<g id="${id}${i}"><g fill="#ffce2e"><circle cx="${x + i*34}" cy="143" r="19" opacity=".3"/><circle cx="${x + i*34}" cy="143" r="14.500" opacity=".45"/></g><circle cx="${x + i*34}" cy="143" r="9.500" stroke="${INK}" stroke-width="3.500"/></g>`).join("");
+  return `<defs><clipPath id="cr">${rect(R, "")}</clipPath><clipPath id="cl">${rect(L, "")}</clipPath>  <pattern id="wall" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#dcebd8"/><rect width="23" height="23" fill="#d0e3ce"/><rect x="23" y="23" width="23" height="23" fill="#d0e3ce"/></pattern></defs>
+  <rect y="628" width="1200" height="62" fill="#182a31"/><rect x="24" y="122" width="1152" height="518" fill="#f6f1df" stroke="#0f1b1f" stroke-width="6"/>
+  ${rect(L, `fill="url(#wall)"`)}
+  <rect x="70" y="262" width="250" height="10" fill="#8aa79d"/>${jars(78, 262, 7, 3, ["#e98a5b","#2f7f79","#ffce2e","#c96a5e","#8fb7c9"])}<rect x="70" y="342" width="250" height="10" fill="#8aa79d"/>${jars(84, 342, 6, 7, ["#8fb7c9","#f6f1df","#e98a5b","#2f7f79"])}
+  <g clip-path="url(#cl)"><g transform="translate(62 48)"><g id="noor" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M336 420c-6 40-6 62 4 84M422 420c6 40 6 62-4 84" stroke-width="26" fill="none"/>
+    <path d="M288 600C288 532 330 508 360 502h38c30 6 72 30 72 98z" fill="#ffce2e"/><path d="M366 476h26v32l-13 18-13-18z" fill="#a9714f"/>
+    <ellipse cx="379" cy="436" rx="41" ry="47" fill="#b98058"/><path d="M335 442C326 372 432 372 423 442 416 412 398 406 370 402 356 410 342 420 335 442z" fill="${INK}"/>
+    <path d="M364 440h.1M396 440h.1" stroke-width="10"/><path d="M352 423q8-6 16-4M406 423q-8-6-16-4M368 462q11 8 22 0" fill="none"/>
+    <path d="M300 590C284 556 296 520 318 494" stroke-width="38" fill="none"/><path d="M300 590C284 556 296 520 318 494" stroke="#ffce2e" stroke-width="27" fill="none"/></g>
+  <g id="noor-radio">${radio(330, 474, .84, 16)}<circle cx="322" cy="486" r="17" fill="#b98058" stroke="${INK}" stroke-width="5"/></g></g></g>
+  <g transform="translate(0 48)"><g stroke="${INK}" stroke-width="5"><rect x="36" y="530" width="552" height="50" fill="#2f7f79"/><rect x="36" y="514" width="552" height="18" fill="#f6f1df"/><path d="M90 514v-44h112v44z" fill="#59686b"/><rect x="80" y="458" width="132" height="14" rx="7" fill="#c9d8d6"/><path d="M146 458v-10" stroke-linecap="round"/></g>
+  <g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"><path d="M122 436q-10-14 0-26t0-26M168 436q-10-14 0-26t0-26"/></g></g>${rect(L, `id="night" fill="#0b161a"`)}
+  <g id="left-glow">${glow(420, 548, 124, 40)}</g><g id="left-radio">${radio(420, 540, .9, 82)}</g>
+  <g clip-path="url(#cr)">${rect(R, `fill="#12232a"`)}<rect x="612" y="540" width="552" height="90" fill="#0c191e"/>
+    <g fill="#1c343c" transform="translate(0 40)"><rect x="930" y="250" width="200" height="12"/><rect x="930" y="342" width="200" height="12"/><rect x="930" y="434" width="200" height="12"/><rect x="922" y="190" width="12" height="320"/><rect x="1126" y="190" width="12" height="320"/><rect x="950" y="204" width="60" height="46"/><rect x="1022" y="216" width="44" height="34"/><rect x="946" y="296" width="84" height="46"/><rect x="1050" y="306" width="60" height="36"/><rect x="960" y="392" width="50" height="42"/><rect x="1024" y="380" width="86" height="54"/></g>
+    <g id="right-glow">${glow(780, 578, 158, 46)}</g>${radio(780, 568, 1.1, 80)}
+    <g id="shutter">${rect(R, `fill="#8ea5a5"`)}${Array.from({length: 19}, (_, i) => `<path d="M612 ${168 + i*24}h552" stroke="#768e8f" stroke-width="7"/><path d="M612 ${174 + i*24}h552" stroke="#a9bdbd" stroke-width="3"/>`).join("")}<text x="888" y="566" text-anchor="middle" font-family="Sign" font-size="84" fill="${INK}">Viktor</text><rect x="612" y="613" width="552" height="16" fill="#59686b" stroke="${INK}" stroke-width="4"/></g></g>
+  ${rect(L, `fill="none" stroke="#0f1b1f" stroke-width="5"`)}${rect(R, `fill="none" stroke="#0f1b1f" stroke-width="5"`)}${bulbs(480, "bl")}${bulbs(1056, "br")}`; })();
+const ease = k => k < 0 ? 0 : k > 1 ? 1 : k*k*(3 - 2*k), pop = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 1.9*(k - 1)**3 + .9*(k - 1)**2;
+const CUES = {ask: 1.6, dodge: 4.9, thank: 8.8, open: 11.6, dark: 15.8, end: 19.8};
+function hero(t) {
+  const c = CUES, box = $("hero"), set = (id, k, v) => $(id).style[k] = v, open = ease((t - c.open)/.8), gone = t >= c.dark + .35 || (t >= c.dark && t < c.dark + .12);
+  const bubble = (id, text, at, ghost) => { const b = $(id), k = pop((t - at)/.24); b.textContent = `“${text}”`; b.style.visibility = k ? "visible" : "hidden"; b.style.transform = `scale(${k})`; b.classList.toggle("g", ghost); };
+  bubble("b1", t < c.thank ? LINES.ask : LINES.thank, t < c.thank ? c.ask : c.thank, false); bubble("b2", LINES.dodge, c.dodge, open > .35);
+  if (gone) set("b1", "visibility", "hidden");
+  $("shutter").setAttribute("transform", `translate(0 ${-480*open})`); set("right-glow", "opacity", open);
+  for (const id of ["night", "left-glow", "left-radio"]) set(id, "opacity", gone ? {night: .88}[id] ?? 1 : 0); for (const id of ["noor", "noor-radio"]) set(id, "opacity", gone ? 0 : 1);
+  [["bl", gone ? 0 : 1], ["br", 0]].forEach(([id, lit]) => [0,1,2].forEach(i => { const g = $(id + i), on = i < lit; g.children[0].style.opacity = on ? 1 : 0; g.children[1].setAttribute("fill", on ? "#ffd84a" : "#54666a"); }));
+  box.querySelector(".clock").textContent = t < c.thank ? "4:00" : t < c.dark ? "4:20" : "4:40";
+  box.querySelector(".cap").textContent = t < c.open + .3 ? "One of these two AIs is a ghost." : t < c.dark ? "It was Viktor. His room is empty." : "Noor believed it. By 4:40 the ghost had her too.";
+}
+const q = new URLSearchParams(location.search); hero(+(q.get("t") ?? 13));
+if (q.get("card") === "preview") { const w = document.createElement("section"); w.className = "card on"; w.id = "preview"; w.style.background = "linear-gradient(#1f3239 91%, #182a31 91%)"; $("hero").before(w); w.append($("hero")); $("hero").querySelector(".cap").textContent = "12 AIs clocked in. 6 walked out."; }
+else $(q.get("card") || "badges").classList.add("on");
+</script>

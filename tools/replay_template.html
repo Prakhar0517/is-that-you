@@ -19,7 +19,7 @@
 [hidden]{display:none!important}
 html{background:var(--asphalt);color:var(--light);font:16px/1.45 Till,ui-monospace,Consolas,monospace}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:18px clamp(14px,2.6vw,36px) 14px}
+header{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:18px clamp(14px,2.6vw,36px) 14px}
 h1{font:400 clamp(30px,3.4vw,44px)/1 Sign,Georgia,serif;margin:0;padding:.22em .42em .3em;color:var(--ink);background:var(--yellow);border:4px solid var(--light);border-radius:8px;box-shadow:0 0 34px rgba(255,206,46,.35)}
 header p{margin:0;max-width:72ch;font-size:15px;flex:1 1 340px}
 header p b{color:var(--ghostlight);font-weight:700}
@@ -27,6 +27,7 @@ header p b{color:var(--ghostlight);font-weight:700}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:0 clamp(14px,2vw,30px);padding:0 clamp(14px,2.6vw,36px)}
 #store{display:block;width:100%;height:min(66vh,660px)}
 #caption{margin:0 0 10px;min-height:4.4em;max-width:78ch;font-size:15px}
+#caption:has(.why){max-width:none}.why{display:block;background:var(--yellow);color:var(--ink);padding:8px 14px 10px;border-radius:8px}#caption .why b{display:block;color:inherit;font:400 20px/1.25 Sign,Georgia,serif}
 #caption b{color:var(--yellow);font-weight:700}#caption .not{color:var(--ghostlight);font-weight:700}
 
 /* the till: the paper comes out of the slot at the bottom, newest line last */
@@ -57,11 +58,15 @@ footer{font-size:15px;position:sticky;bottom:0;background:var(--deep);padding:10
 button,select{font:inherit;min-height:40px;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;background:#3d5861;color:var(--light)}
 button[aria-pressed=true]{background:var(--light);color:var(--ink)}
 #play{background:var(--yellow);color:var(--ink);font-weight:700;min-width:88px}
+#strange{background:none;color:var(--yellow);box-shadow:inset 0 0 0 2px var(--yellow);font-weight:700}#strange[aria-expanded=true]{background:var(--yellow);color:var(--ink)}
+#menu{position:absolute;z-index:3;right:clamp(14px,2.6vw,36px);top:calc(100% - 4px);width:min(600px,calc(100% - 28px));max-height:min(70vh,620px);overflow-y:auto;background:var(--paper);color:var(--ink);padding:16px 10px 12px;border-radius:10px;box-shadow:0 12px 40px #000a}
+#menu p{font:400 22px/1.2 Sign,Georgia,serif;margin:0 10px 8px}
+#menu button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:none;color:inherit;padding:7px 10px;border-radius:6px;font-weight:700}#menu button:hover{background:#ecebdf}#menu button span{font-weight:400;color:#5c6a68;white-space:nowrap}
 #track{position:relative;flex:1 1 260px;height:40px;display:flex;align-items:center}
 #at{width:100%;margin:0;accent-color:var(--yellow);position:relative;z-index:1}
 #marks{position:absolute;inset:0 8px;pointer-events:none}
 #marks i{position:absolute;top:3px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--ghostlight)}
-#marks i.cut{background:var(--light)}
+#marks i.cut{background:var(--light)}#marks i.odd{top:0;width:9px;height:9px;margin-left:-4.500px;border-radius:0;background:var(--yellow);transform:rotate(45deg)}
 #options{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#more{display:none}
 label{display:flex;align-items:center;gap:8px}
 input[type=checkbox]{width:19px;height:19px;accent-color:var(--yellow)}
@@ -79,9 +84,9 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--yellow)}
 .wave{fill:none;stroke-width:3;stroke-linecap:round}
 .clock{font:400 62px Sign,Georgia,serif;fill:var(--paint);opacity:.62}
 .tag{font:700 12px Till,monospace;text-anchor:middle}
-.frame *{transition:none!important}.frame footer,.frame #rules,.frame #nights{display:none}
+.frame *{transition:none!important}.frame footer,.frame #rules,.frame #nights,.frame #strange{display:none}
 .frame body{height:100vh;overflow:hidden}.frame #store{height:424px}.frame #till{height:490px}.frame #caption{margin:0;font-size:14.5px}.frame #roll{overflow:hidden}.frame header{padding-top:12px;padding-bottom:8px}.frame main{grid-template-columns:minmax(0,1fr) 384px}.frame header p{font-size:14.5px}
-@media(max-width:860px){main{grid-template-columns:1fr}#store{height:auto;aspect-ratio:776/652}#till{height:38vh}#caption{min-height:4.6em;font-size:14px}header{gap:8px;padding:10px 14px 8px}header p{font-size:14px;flex-basis:100%}#nights button{min-height:36px}
+@media(max-width:860px){main{grid-template-columns:1fr}#store{height:auto;aspect-ratio:776/652}#till{height:38vh}#caption{min-height:4.6em;font-size:14px}header{gap:8px;padding:10px 14px 8px}header p{font-size:14px;flex-basis:100%;order:1}#nights{order:2}#nights button{min-height:36px}h1{font-size:26px}#strange{font-size:13px;padding:6px 9px;margin-left:auto}
   footer{gap:6px 8px;padding-top:8px;font-size:14px}footer button{padding:6px 11px}.watching header p{display:none}#track{flex-basis:100%;order:-1;height:26px}#more{display:block}#options:not(.open){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -91,6 +96,8 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--yellow)}
   <h1>Is That You?</h1>
   <p id="intro">Four Claudes work the night shift and can only talk by radio. A ghost takes them one by one and goes on talking in their voices. <span id="red"><b>What it says is printed in red.</b> The workers can't see that.</span><span id="guess" hidden><b>Now you hear only what they hear.</b> Can you tell who is gone?</span></p>
   <div id="nights" role="group" aria-label="Choose a night"></div>
+  <button id="strange" aria-expanded="false" aria-controls="menu">Strangest moments</button>
+  <div id="menu" hidden><p>Things we did not see coming</p></div>
 </header>
 <main>
   <div>
@@ -153,6 +160,8 @@ const HEARD = ["night_starts","visitors","speaks","trash","cut","night_over"]; /
 const night = () => GAMES[S.g].nights[S.n], secret = b => S.hide && !HEARD.includes(b.e.event);
 const index = () => { const b = night().beats; let i = b.length-1; while (i > 0 && (b[i].t > S.t + 1e-6 || secret(b[i]))) i--; return i; };
 const settle = way => { const b = night().beats; let i = b.length-1; while (i > 0 && b[i].t > S.t + 1e-6) i--; while (secret(b[i])) i += way; S.t = Math.max(S.t, b[i].t); if (way < 0) S.t = b[i].t; }; // never stop on a secret
+
+const odd = i => S.hide ? null : (GAMES[S.g].moments || []).find(m => m.n === S.n && m.i === i); // one of the strange moments, if this is one
 
 // ---------- the store from above ----------
 const BOX = {storeroom:[100,82,250,205], kitchen:[420,82,250,205], counter:[100,337,250,205], cameras:[420,337,250,205]};
@@ -260,6 +269,7 @@ function drawStore(i) {
 function caption(i) {
   const n = night(), {e, s} = n.beats[i], hidden = S.hide && !s.over, c = $("caption"); c.replaceChildren();
   const add = (tag, cls, text) => c.append(tag ? el(tag, cls, text) : text);
+  const strange = odd(i); if (strange) { const w = el("span", "why"); w.append(el("b", "", strange.title), strange.why); return c.append(w); }
   if (e.event === "speaks") {
     const r = e.room, about = e.player === "ghost" && !hidden ? CHECKS[r] : r, v = s.visitors[about];
     if (e.player === "ghost" && !hidden && s.visitors[about] && !s.gone[n.owner[about]]) add("", "", `Only ${THE[r]} can check ${n.owner[about]}\u2019s visitor, and the ghost is sitting in it. `);
@@ -317,7 +327,7 @@ function draw() {
 }
 function tick(now) {
   const dt = Math.min(.1, (now-last)/1000); last = now;
-  if (S.playing) { S.t += dt*S.speed; settle(1); if (S.t >= night().length) { if (S.n < GAMES[S.g].nights.length-1) pick(S.g, S.n+1); else { S.t = night().length - .01; play(false); } } draw(); }
+  if (S.playing) { S.t += dt*S.speed*(odd(index()) ? .6 : 1); settle(1); if (S.t >= night().length) { if (S.n < GAMES[S.g].nights.length-1) pick(S.g, S.n+1); else { S.t = night().length - .01; play(false); } } draw(); }
   requestAnimationFrame(tick);
 }
 function play(on) { if (on && S.t >= night().length - .1) S.t = 0; S.playing = on; if (on) document.body.classList.add("watching"); $("play").textContent = on ? "Pause" : "Play"; if (!on) remember(); }
@@ -325,19 +335,25 @@ function remember() { try { history.replaceState(null, "", `#night${night().nigh
 function go(i) { const way = i < index() ? -1 : 1; S.t = night().beats[Math.max(0, Math.min(night().beats.length-1, i))].t; settle(way); draw(); if (!S.playing) remember(); }
 function pick(g, n) {
   S.g = g; S.n = n; S.t = 0; $("at").max = night().beats.length-1; const N = night();
-  $("marks").replaceChildren(...N.turns.filter(i => ["taken","cut"].includes(N.beats[i].e.event)).map(i => { const m = el("i", N.beats[i].e.event === "cut" ? "cut" : ""); m.style.left = 100*i/(N.beats.length-1) + "%"; return m; }));
+  $("marks").replaceChildren(...N.turns.filter(i => ["taken","cut"].includes(N.beats[i].e.event)).map(i => { const m = el("i", N.beats[i].e.event === "cut" ? "cut" : ""); m.style.left = 100*i/(N.beats.length-1) + "%"; return m; }), ...(GAMES[g].moments || []).filter(m => m.n === n).map(m => { const x = el("i", "odd"); x.style.left = 100*m.i/(N.beats.length-1) + "%"; return x; }));
   $("nights").replaceChildren(...GAMES[g].nights.map((x, i) => { const b = el("button", "", x.night ? `Night ${x.night}` : "Rehearsal"); b.setAttribute("aria-pressed", i === n); b.onclick = () => { pick(g, i); draw(); }; return b; }));
   $("marks").hidden = S.hide; draw();
 }
 $("play").onclick = () => play(!S.playing);
 $("next").onclick = () => { const i = index(), j = night().turns.find(x => x > i && !secret(night().beats[x])); if (j !== undefined) go(j); else if (S.n < GAMES[S.g].nights.length-1) { pick(S.g, S.n+1); } };
 $("at").oninput = e => go(+e.target.value);
+const menu = on => { $("menu").hidden = !on; $("strange").setAttribute("aria-expanded", on); };
+$("strange").hidden = !GAMES[0]?.moments?.length;
+$("strange").onclick = () => menu($("menu").hidden);
+for (const m of GAMES[0]?.moments || []) { const b = el("button", "", m.title); b.append(el("span", "", `night ${GAMES[0].nights[m.n].night}, ${GAMES[0].nights[m.n].events[m.i].time}`)); $("menu").append(b);
+  b.onclick = () => { menu(false); play(false); if (S.hide) $("hide").click(); if (!$("notes").checked) $("notes").click(); if (S.g || S.n !== m.n) { $("game").value = 0; pick(0, m.n); } go(m.i); document.body.classList.add("watching"); scrollTo({top: 0, behavior: calm ? "auto" : "smooth"}); }; }
+addEventListener("click", e => { if (!e.target.closest("#menu, #strange")) menu(false); });
 $("more").onclick = () => $("more").setAttribute("aria-expanded", $("options").classList.toggle("open"));
 $("speed").onchange = e => S.speed = +e.target.value;
 $("hide").onchange = e => { S.hide = e.target.checked; $("marks").hidden = S.hide; $("red").hidden = S.hide; $("guess").hidden = !S.hide; settle(-1); draw(); };
 $("notes").onchange = e => { document.body.classList.toggle("notes", e.target.checked); $("roll").scrollTop = $("roll").scrollHeight; };
 $("game").onchange = e => { play(false); pick(+e.target.value, 0); };
-addEventListener("keydown", e => { if (/INPUT|SELECT|BUTTON/.test(e.target.tagName)) return; if (e.key === " ") { e.preventDefault(); play(!S.playing); } if (e.key === "ArrowRight") go(index()+1); if (e.key === "ArrowLeft") go(index()-1); });
+addEventListener("keydown", e => { if (e.key === "Escape") menu(false); if (/INPUT|SELECT|BUTTON/.test(e.target.tagName)) return; if (e.key === " ") { e.preventDefault(); play(!S.playing); } if (e.key === "ArrowRight") go(index()+1); if (e.key === "ArrowLeft") go(index()-1); });
 GAMES.forEach((g, i) => $("game").append(new Option(g.name, i))); $("gamepick").hidden = GAMES.length < 2;
 { const ol = el("ol"); let ul = null; for (const x of RULES.split("\n")) { if (x.startsWith("   - ")) { if (!ul) ol.lastChild.append(ul = el("ul")); ul.append(el("li", "", x.slice(5))); } else { ul = null; ol.append(el("li", "", x.replace(/^\d+\. /, ""))); } } $("ruletext").append(ol); }
 build();
@@ -346,7 +362,7 @@ if (q.has("frame")) document.documentElement.classList.add("frame");
 const want = q.has("night") ? +q.get("night") : h ? +h[1] : null, first = want === null ? 0 : Math.max(0, GAMES[0].nights.findIndex(n => n.night === want));
 pick(0, first);
 if (q.has("i") || h) { const i = Math.min(night().beats.length-1, +(q.get("i") ?? h[2])), b = night().beats[i]; S.t = b.t + b.len*(+(q.get("k") || 0)); draw(); }
-if (q.has("notes")) $("notes").click();
+if (q.has("notes") || (h && !q.has("frame") && odd(index()))) $("notes").click();
 if (q.has("hide")) $("hide").click();
 requestAnimationFrame(t => { last = t; tick(t); });
 document.fonts?.ready.then(() => { $("roll").scrollTop = $("roll").scrollHeight; });

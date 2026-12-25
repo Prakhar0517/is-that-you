@@ -52,6 +52,19 @@ def all_games():
     return sorted(games, key=lambda g: g["name"] != "claude-sonnet")
 
 
+def strange_moments(game):
+    """notes/moments.json, with the place of each moment in the log. It was written for the claude-sonnet game only."""
+    file = ROOT / "notes" / "moments.json"
+    if game["name"] != "claude-sonnet" or not file.exists():
+        return []
+    found = []
+    for m in json.loads(file.read_text(encoding="utf-8")):
+        n = next(i for i, x in enumerate(game["nights"]) if x["night"] == m["night"])
+        i = next(i for i, e in enumerate(game["nights"][n]["events"]) if e["event"] == "speaks" and (e["time"], e["name"]) == (m["time"], m["name"]))
+        found.append({"id": m["id"], "n": n, "i": i, "title": m["title"], "why": m["why"]})
+    return found
+
+
 def total(game, *keys):
     """Adds up one measured field over all calls. None if it was never measured."""
     found = []
