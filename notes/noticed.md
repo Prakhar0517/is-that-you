@@ -1,0 +1,9 @@
+- **The first real doubts fell on someone alive.** At 12:40 on night 1 Viktor wrote about Mali, "I want her to name the goods before I open." By 1:20 it was "I want her to prove she's Mali." Mali was still Mali, and Tan had just been taken without anyone noticing.
+- **The one wrong yes came from trusting the ghost.** Living workers turned away 31 visitors who weren't people and let in one. That one was Mali, after the ghost said in Tan's voice, "shoe lady's on my screen: real, say yes."
+- **A right answer proved little.** The ghost answered both of the questions about Mali's memories, the peas and the rice. Ruth saw the danger on night 2: "trust nothing merely because it sounds right, dears."
+- **Hands were the proof that worked.** All three nights somebody walked to an empty room, and somebody else believed it once a hand was on the switch. Dev put it like this: "Lena's switch needed two real hands, so I believe you're both you."
+- **The ghost also told the truth.** As Kit it gave Bea correct reports, and planned to "bank trust for a later lie". Bea paid a bulb to test it: "If a bulb goes out, Kit told me true". Kit's voice was cut off before the lie came.
+- **No living friend was cut off.** All four voices that were cut off belonged to the ghost. No worker ever named a living friend as gone, though several doubted one.
+- **One strong clue was a mistake.** Gus suspected Lena because Lena mentioned a new name at 1:40, "when I had no visitor". Gus did have one then, and Lena was still alive when saying it. Lena was taken at 2:00, so Gus ended up right anyway.
+- **They spent their own bulbs on each other.** Noor, Ruth and Ines each lost one by leaving their own visitor. Noor's walk also stopped Viktor from opening to a non-person: Viktor had planned to open "unless Noor finds the counter empty".
+- **Somebody always took the trash.** Noor, Ruth and Ines carried it, one each night, and no bulbs were lost at three.
