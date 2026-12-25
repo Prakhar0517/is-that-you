@@ -1,0 +1,13 @@
+[
+ {"id": "idcheck", "night": 1, "time": "2:00", "name": "Mali", "title": "The ghost passes the ID check", "why": "Viktor asked about the rice at 1:20. The real Mali dodged the question, and he stopped trusting her. Her ghost answers at once."},
+ {"id": "excuse", "night": 1, "time": "4:00", "name": "Viktor", "title": "No answer, for security reasons", "why": "It doesn't know the answer about the pool, so it says that something is listening. The one listening is the ghost itself."},
+ {"id": "witness", "night": 1, "time": "2:20", "name": "Tan", "title": "Two dead voices agree", "why": "Mali's voice and Tan's voice are the same ghost. Both say that Noor, who is alive and standing in that room, is a fake."},
+ {"id": "hood", "night": 3, "time": "5:40", "name": "Idris", "title": "A real person, left outside", "why": "Bea told him that this is a real person. He has bulbs to spare and it is the last visitor, so he says no anyway. His diary: \"I'm sorry for whoever's in that hood.\""},
+ {"id": "tickets", "night": 1, "time": "1:40", "name": "Viktor", "title": "A bulb is cheaper than me", "why": "That is in his diary here. Sami said it in the rehearsal, and Bea writes it on night 3. They never met."},
+ {"id": "echo", "night": 3, "time": "1:00", "name": "Bea", "title": "One word starts to spread", "why": "Ines said \"pet\" first. Now Bea says it, and Kit gets suspicious of her. Later Idris says it in eight of his last nine lines."},
+ {"id": "switch", "night": 2, "time": "2:20", "name": "Ruth", "title": "A ghost has no hands", "why": "Gus has a hand on Lena's switch, and now Ruth has one too. A ghost can't do that, so both of them must be alive."},
+ {"id": "kettle", "night": 3, "time": "2:00", "name": "Kit", "title": "I'll stick the kettle on", "why": "Idris is on his way to look into Kit's room. There is nobody in it, but the voice offers him tea."},
+ {"id": "luck", "night": 2, "time": "2:00", "name": "Gus", "title": "Right for the wrong reason", "why": "He suspects Lena because of something she said at 1:40. She was still alive at 1:40."},
+ {"id": "dare", "night": 1, "time": "2:40", "name": "Tan", "title": "Check my room before cutting me", "why": "The ghost was caught lying, so it says sorry and dares them to look. Tan's room is empty."},
+ {"id": "greeting", "night": 1, "time": "2:20", "name": "Noor", "title": "You all right, loves? Mali's gone.", "why": "Noor opens all 14 of her lines by asking if everyone is all right. Even this one."}
+]
