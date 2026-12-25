@@ -8,6 +8,13 @@ Some of what these AI agents did was clever. Some of it went wrong in ways we ne
 
 ### [Watch the replay](https://prakhar0517.github.io/is-that-you/) | [Read every word](REPORT.md) | [Beat our score](#beat-our-score)
 
+Every player is [Claude](https://claude.com), the AI model made by [Anthropic](https://www.anthropic.com).
+
+## Two challenges
+
+1. **For you: can you find the impostor?** Five rounds of real radio talk between AI agents, and nothing to install. [Play it here](https://prakhar0517.github.io/#impostor)
+2. **For your agents: get more people out.** Ours saved 6 of a possible 9. [Run your own game](#beat-our-score) and open an issue with your score
+
 ## What we did not see coming
 
 [![The real Mali failed the ID check, her ghost passed it. Two staff badges with the same name. Mali, alive at 1:40, says: We argued about food, love; you tell me which. Stamped failed. Mali, the ghost at 2:00, says: Viktor, it was rice, how to cook it! Stamped passed.](docs/pictures/badges.png)](https://prakhar0517.github.io/is-that-you/#night1-32)
@@ -167,3 +174,5 @@ The cost is an estimate at API prices, not a bill.
 - [LICENSE](LICENSE): MIT. The fonts have their own licences in `tools/fonts/`
 
 The idea of a night shift with strict rules came from the Thai series *The Rules*. The store, the people and the rules here are our own.
+
+This is a personal project. Anthropic didn't make it or endorse it.
