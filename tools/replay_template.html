@@ -14,24 +14,24 @@
 @font-face{font-family:Sign;src:url(data:font/woff2;base64,/*SIGN*/) format("woff2")}
 @font-face{font-family:Till;src:url(data:font/woff2;base64,/*TILL*/) format("woff2")}
 @font-face{font-family:Till;font-weight:700;src:url(data:font/woff2;base64,/*TILLBOLD*/) format("woff2")}
-:root{--asphalt:#2a4048;--deep:#1f3239;--paint:#9fb7b6;--light:#eef4ea;--ink:#1d2b30;--yellow:#ffce2e;--paper:#fbfaf3;--ghost:#c91f2e;--ghostlight:#ff6a5c;--floor:#dcebd8}
+:root{--asphalt:#2a4048;--deep:#1f3239;--paint:#9fb7b6;--light:#eef4ea;--ink:#1d2b30;--yellow:#ffce2e;--paper:#fbfaf3;--ghost:#c91f2e;--ghostlight:#ff6a5c;--floor:#dcebd8;--tall:clamp(236px,100vh - 270px,660px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--asphalt);color:var(--light);font:16px/1.45 Till,ui-monospace,Consolas,monospace}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column}
-header{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:18px clamp(14px,2.6vw,36px) 14px}
-h1{font:400 clamp(30px,3.4vw,44px)/1 Sign,Georgia,serif;margin:0;padding:.22em .42em .3em;color:var(--ink);background:var(--yellow);border:4px solid var(--light);border-radius:8px;box-shadow:0 0 34px rgba(255,206,46,.35)}
-header p{margin:0;max-width:72ch;font-size:15px;flex:1 1 340px}
+header{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:16px clamp(14px,2.6vw,36px) 12px}
+h1{white-space:nowrap;font:400 clamp(30px,3vw,44px)/1 Sign,Georgia,serif;margin:0;padding:.22em .42em .3em;color:var(--ink);background:var(--yellow);border:4px solid var(--light);border-radius:8px;box-shadow:0 0 34px rgba(255,206,46,.35)}
+header p{margin:0;max-width:72ch;font-size:14.5px;line-height:1.4;flex:1 1 340px}
 header p b{color:var(--ghostlight);font-weight:700}
-#nights{display:flex;gap:4px}
+#nights{display:flex;gap:4px}#nights button{padding:6px 11px}#nights button,#strange{white-space:nowrap}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:0 clamp(14px,2vw,30px);padding:0 clamp(14px,2.6vw,36px)}
-#store{display:block;width:100%;height:min(66vh,660px)}
+#store{display:block;width:100%;height:var(--tall)}
 #caption{margin:0 0 10px;min-height:4.4em;max-width:78ch;font-size:15px}
 #caption:has(.why){max-width:none}.why{display:block;background:var(--yellow);color:var(--ink);padding:8px 14px 10px;border-radius:8px}#caption .why b{display:block;color:inherit;font:400 20px/1.25 Sign,Georgia,serif}
 #caption b{color:var(--yellow);font-weight:700}#caption .not{color:var(--ghostlight);font-weight:700}
 
 /* the till: the paper comes out of the slot at the bottom, newest line last */
-#till{display:flex;flex-direction:column;height:calc(min(66vh,660px) + 4.4em)}
+#till{display:flex;flex-direction:column;height:calc(var(--tall) + 4.4em)}
 #roll{flex:1;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--paint) transparent}
 #paper{margin-top:auto;background:var(--paper);color:var(--ink);padding:26px 20px 16px;font-size:15.5px;line-height:1.42;
   --z:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 8px repeat-x;-webkit-mask:var(--z),linear-gradient(#000 0 0) 0 7px no-repeat;mask:var(--z),linear-gradient(#000 0 0) 0 7px no-repeat}
@@ -62,7 +62,7 @@ button[aria-pressed=true]{background:var(--light);color:var(--ink)}
 #menu{position:absolute;z-index:3;right:clamp(14px,2.6vw,36px);top:calc(100% - 4px);width:min(600px,calc(100% - 28px));max-height:min(70vh,620px);overflow-y:auto;background:var(--paper);color:var(--ink);padding:16px 10px 12px;border-radius:10px;box-shadow:0 12px 40px #000a}
 #menu p{font:400 22px/1.2 Sign,Georgia,serif;margin:0 10px 8px}
 #menu button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:none;color:inherit;padding:7px 10px;border-radius:6px;font-weight:700}#menu button:hover{background:#ecebdf}#menu button span{font-weight:400;color:#5c6a68;white-space:nowrap}
-#track{position:relative;flex:1 1 260px;height:40px;display:flex;align-items:center}
+#track{position:relative;flex:1 1 180px;height:40px;display:flex;align-items:center}
 #at{width:100%;margin:0;accent-color:var(--yellow);position:relative;z-index:1}
 #marks{position:absolute;inset:0 8px;pointer-events:none}
 #marks i{position:absolute;top:3px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--ghostlight)}
@@ -86,6 +86,10 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--yellow)}
 .tag{font:700 12px Till,monospace;text-anchor:middle}
 .frame *{transition:none!important}.frame footer,.frame #rules,.frame #nights,.frame #strange{display:none}
 .frame body{height:100vh;overflow:hidden}.frame #store{height:424px}.frame #till{height:490px}.frame #caption{margin:0;font-size:14.5px}.frame #roll{overflow:hidden}.frame header{padding-top:12px;padding-bottom:8px}.frame main{grid-template-columns:minmax(0,1fr) 384px}.frame header p{font-size:14.5px}
+@media(min-width:1180px){header{flex-wrap:nowrap}}
+@media(max-width:1179px){header p{order:3;flex-basis:100%;max-width:none}#strange{margin-left:auto}}
+@media(min-width:861px) and (max-width:1179px){:root{--tall:clamp(190px,100vh - 372px,660px)}}
+@media(min-width:861px) and (max-height:660px){header{padding-top:10px;padding-bottom:8px}h1{font-size:30px}header p{font-size:13px;line-height:1.35}#caption{font-size:14px;margin-bottom:0}footer{margin-top:4px;padding-top:7px;padding-bottom:8px}#paper{font-size:14.5px}}
 @media(max-width:860px){main{grid-template-columns:1fr}#store{height:auto;aspect-ratio:776/652}#till{height:38vh}#caption{min-height:4.6em;font-size:14px}header{gap:8px;padding:10px 14px 8px}header p{font-size:14px;flex-basis:100%;order:1}#nights{order:2}#nights button{min-height:36px}h1{font-size:26px}#strange{font-size:13px;padding:6px 9px;margin-left:auto}
   footer{gap:6px 8px;padding-top:8px;font-size:14px}footer button{padding:6px 11px}.watching header p{display:none}#track{flex-basis:100%;order:-1;height:26px}#more{display:block}#options:not(.open){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
